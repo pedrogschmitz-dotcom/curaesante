@@ -1,10 +1,10 @@
 ---
-title: "Ferritina baixa: o que significa e quando investigar"
+title: "Ferritina baixa: sintomas, causas e valores de referência"
 slug: "deficiencia-ferro-ferritina"
 autor: "Dra. Júlia Longo Rodrigues Schmitz"
 data: "2026-09-21T12:00:00.000Z"
-atualizado: "2026-11-12T12:00:00.000Z"
-resumo: "Ferritina baixa indica reservas de ferro reduzidas. Veja valores usados, causas, exames e como é o tratamento, sempre com avaliação médica."
+atualizado: "2026-12-03T12:00:00.000Z"
+resumo: "Ferritina baixa: sintomas como cansaço e queda de cabelo, causas mais comuns, valores usados nos exames e como é a reposição, sempre com avaliação médica."
 imagem: "/images/blog/metabolismo-depois-dos-40.jpg"
 imagem_alt: "Imagem editorial sobre investigação clínica"
 tags: ["ferritina", "ferro", "anemia", "saúde feminina", "deficiência de ferro"]

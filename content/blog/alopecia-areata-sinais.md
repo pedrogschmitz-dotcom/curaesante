@@ -1,10 +1,10 @@
 ---
-title: "Alopecia areata: sinais, causas e quando procurar ajuda"
+title: "Alopecia areata: sinais, causas, cura e tratamento"
 slug: "alopecia-areata-sinais"
 autor: "Dr. Pedro Schmitz"
 data: "2026-09-03T15:20:00.000Z"
-atualizado: "2026-11-12T12:00:00.000Z"
-resumo: "Falhas arredondadas e perda súbita de fios podem indicar alopecia areata. Entenda os sinais, o diagnóstico e as opções de tratamento."
+atualizado: "2026-12-03T12:00:00.000Z"
+resumo: "Falhas redondas no cabelo ou na barba podem ser alopecia areata. Veja sinais, causas, se tem cura e os tratamentos com evidência, inclusive os mais novos."
 imagem: "/images/blog/bioestimuladores-colageno.jpg"
 imagem_alt: "Imagem editorial sobre avaliação do couro cabeludo"
 tags: ["alopecia areata", "queda de cabelo", "cabelo", "tricologia"]

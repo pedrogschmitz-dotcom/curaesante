@@ -1,14 +1,14 @@
 ---
-title: "Finasterida e dutasterida para queda de cabelo: o que avaliar"
+title: "Finasterida ou dutasterida: qual usar na queda de cabelo"
 slug: "finasterida-dutasterida-queda-cabelo"
 autor: "Dr. Pedro Schmitz"
 data: "2026-09-03T15:50:00.000Z"
-resumo: "Finasterida e dutasterida podem frear a alopecia androgenética, mas têm efeitos sexuais e de humor a discutir. Entenda evidências e riscos."
+resumo: "Finasterida ou dutasterida para calvície: diferenças, eficácia, efeitos colaterais e quem não deve usar. A escolha é individual e com receita médica."
 imagem: "/images/blog/bioestimuladores-colageno.jpg"
 imagem_alt: "Imagem editorial sobre tratamento médico capilar"
 tags: ["finasterida", "dutasterida", "queda de cabelo", "medicina capilar", "alopecia androgenética"]
 published: true
-atualizado: "2026-11-12T12:00:00.000Z"
+atualizado: "2026-12-03T12:00:00.000Z"
 ---
 
 # Finasterida e dutasterida para queda de cabelo: o que avaliar

@@ -1,14 +1,14 @@
 ---
-title: "Minoxidil tópico e oral: diferenças, benefícios e riscos"
+title: "Minoxidil oral ou tópico: diferenças, dose e efeitos"
 slug: "minoxidil-topico-e-oral"
 autor: "Dr. Pedro Schmitz"
 data: "2026-09-03T16:00:00.000Z"
-resumo: "Minoxidil tópico e oral não são equivalentes. Veja indicações, efeitos adversos e por que a dose e o acompanhamento são decisão médica."
+resumo: "Minoxidil oral e tópico funcionam de formas diferentes. Veja quando cada um é indicado, efeitos colaterais mais comuns e por que a dose é decisão médica."
 imagem: "/images/blog/bioestimuladores-colageno.jpg"
 imagem_alt: "Imagem editorial sobre tratamento capilar"
 tags: ["minoxidil", "minoxidil oral", "queda de cabelo", "cabelo", "medicina capilar"]
 published: true
-atualizado: "2026-11-12T12:00:00.000Z"
+atualizado: "2026-12-03T12:00:00.000Z"
 ---
 
 # Minoxidil tópico e oral: diferenças, benefícios e riscos

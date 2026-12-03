@@ -1,19 +1,30 @@
 ---
-title: "Hemoglobina glicada: como interpretar o resultado"
+title: "Hemoglobina glicada: valores normais e o que significa"
 slug: "como-interpretar-hemoglobina-glicada"
 autor: "Dra. Júlia Longo Rodrigues Schmitz"
 data: "2026-09-10T12:00:00.000Z"
-atualizado: "2026-11-12T12:00:00.000Z"
-resumo: "Entenda o que a hemoglobina glicada mede, os valores de referência e quando anemia, falta de ferro ou doença renal distorcem o resultado."
+atualizado: "2026-12-03T12:00:00.000Z"
+resumo: "Tabela da hemoglobina glicada: abaixo de 5,7% é normal, de 5,7% a 6,4% é pré-diabetes e 6,5% ou mais pode indicar diabetes. Veja o que distorce o exame."
 imagem: "/images/blog/metabolismo-depois-dos-40.jpg"
 imagem_alt: "Representação editorial de glicemia e metabolismo"
 tags: ["hemoglobina glicada", "HbA1c", "glicemia", "diabetes", "pré-diabetes"]
 published: true
 ---
 
-# Hemoglobina glicada: como interpretar o resultado
+# Hemoglobina glicada: valores normais e como interpretar o resultado
 
 A hemoglobina glicada (também chamada HbA1c) mostra, em porcentagem, quanto da hemoglobina do seu sangue está ligada à glicose. Ela reflete a glicemia dos últimos meses e é usada para rastrear e acompanhar alterações do açúcar no sangue. Mas o número precisa ser lido junto com o restante do seu quadro, porque algumas condições o distorcem.
+
+**Resposta rápida (adultos):**
+
+| Hemoglobina glicada | O que costuma indicar |
+|---|---|
+| Abaixo de 5,7% | Normal |
+| De 5,7% a 6,4% | Pré-diabetes |
+| 6,5% ou mais | Pode indicar diabetes (o diagnóstico é confirmado com outro exame ou repetição) |
+
+Anemia, falta de ferro, doença renal e outras condições podem deixar o número falsamente alto ou baixo. O resultado é sempre interpretado pelo médico junto com o restante do quadro.
+
 
 ## O que a hemoglobina glicada mede?
 

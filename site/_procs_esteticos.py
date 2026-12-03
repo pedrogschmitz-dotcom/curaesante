@@ -5,7 +5,7 @@ NOVOS = [
  {
   "slug": "harmonizacao-facial", "nome": "Harmonização facial", "kick": "Plano para o rosto todo", "estetico": True,
   "foto": "/s/img/pedro-espelho.jpg", "assunto": "harmonização facial",
-  "title": "Harmonização facial em São José/SC, Kobrasol | Curae Santé",
+  "title": "Harmonização facial em São José/SC com médico | Curae Santé",
   "description": "Harmonização facial no Kobrasol, em São José/SC, perto de Florianópolis: avaliação e aplicação por médico, com plano individual e resultado natural.",
   "h1": "Harmonização facial em São José",
   "lead": "Não é um procedimento só: é um plano para o seu rosto, que pode combinar toxina botulínica, ácido hialurônico e bioestimuladores. O objetivo é equilíbrio e naturalidade, sem copiar o rosto de outra pessoa.",
@@ -20,7 +20,9 @@ NOVOS = [
    {"q": "Quanto tempo dura?", "a": "Depende do produto, da região e do organismo. A toxina dura alguns meses, o ácido hialurônico de meses a mais de um ano, e o bioestimulador tem efeito gradual."},
    {"q": "Quem faz o procedimento?", "a": "Na Curae Santé, a avaliação e a aplicação são feitas pelo Dr. Pedro Schmitz (CRM/SC 38229)."},
    {"q": "Quanto custa a harmonização facial?", "a": "Depende do plano: quais técnicas, quanto produto, quantas regiões e quantas etapas. O valor é informado depois da avaliação, quando o plano está definido."},
-   {"q": "Atendem pacientes de Florianópolis?", "a": "Sim. A clínica fica no Kobrasol, em São José, e recebe pacientes de Florianópolis, Palhoça, Biguaçu e de toda a Grande Florianópolis."}
+   {"q": "Atendem pacientes de Florianópolis?", "a": "Sim. A clínica fica no Kobrasol, em São José, e recebe pacientes de Florianópolis, Palhoça, Biguaçu e de toda a Grande Florianópolis."},
+   {"q": "Onde fazer harmonização facial em São José/SC?", "a": "Na Curae Santé, na Av. Delamar José da Silva, 186, sala 3, no Kobrasol. A avaliação e a aplicação são feitas por médico, o Dr. Pedro Schmitz (CRM/SC 38229), com plano individual."},
+   {"q": "Harmonização facial feita por médico faz diferença?", "a": "O médico avalia a saúde, os remédios em uso e a anatomia do rosto, incluindo vasos e nervos, e sabe reconhecer e tratar uma complicação cedo. Isso aumenta a segurança do procedimento."}
   ],
   "custo": ["Quais técnicas entram no plano: toxina botulínica, ácido hialurônico, bioestimulador ou uma combinação", "Quanto produto cada região precisa, o que só se define olhando o seu rosto", "Quantas regiões e quantas etapas o plano tem", "Retornos de revisão e a manutenção ao longo do tempo"],
   "local": True,
