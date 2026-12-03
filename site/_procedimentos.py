@@ -312,6 +312,9 @@ for _p in PROCS:
     if _p["slug"] in ("toxina-botulinica", "preenchimento-acido-hialuronico", "bioestimuladores-de-colageno"):
         _p["estetico"] = True
 PROCS += NOVOS
+from _procs_tricologia import TRICO, LOBULO, TEMPOS_TRICO
+PROCS += TRICO + LOBULO
+TEMPOS.update(TEMPOS_TRICO)
 
 # Imagens próprias (Canva IA, 25/11/2026) para páginas que usavam foto genérica
 _FOTO = {"laser-co2-fracionado": "/s/img/proc/laser-co2.jpg", "ultrassom-microfocado": "/s/img/proc/hifu.jpg", "laser-de-tulio-1927": "/s/img/proc/laser-tulio.jpg",
@@ -332,7 +335,7 @@ for p in PROCS:
             "parent": ["Procedimentos", "/procedimentos/"], "crumb": p["nome"], "faqItems": p["faq"],
             "ld": [{"@type": "MedicalProcedure", "name": p["nome"], "url": "https://curaesante.com.br" + url,
                     "description": p["description"], "howPerformed": p["oque"], "followup": "Retorno combinado na consulta.",
-                    "procedureType": "https://schema.org/NoninvasiveProcedure" if p["slug"] != "retirada-de-cisto-lipoma-e-pintas" else "https://schema.org/SurgicalProcedure"} if p.get("tipo") != "terapia" else {"@type": "MedicalTherapy", "name": p["nome"], "url": "https://curaesante.com.br" + url, "description": p["description"]}]}
+                    "procedureType": "https://schema.org/SurgicalProcedure" if (p["slug"] == "retirada-de-cisto-lipoma-e-pintas" or p["slug"].startswith("lobuloplastia")) else "https://schema.org/NoninvasiveProcedure"} if p.get("tipo") != "terapia" else {"@type": "MedicalTherapy", "name": p["nome"], "url": "https://curaesante.com.br" + url, "description": p["description"]}, {"@type": "Physician", "name": m["nome"], "identifier": m["crm"], "url": "https://curaesante.com.br" + m["perfil"], "worksFor": {"@type": "MedicalClinic", "name": "Curae Santé", "url": "https://curaesante.com.br/"}}]}
     steps = ''.join(f'<div class="s"><h3>{t}</h3><p>{d}</p></div>' for t, d in p['como'])
     irmaos = ''.join(f'<a class="btn lined" style="padding:12px 20px;font-size:14px" href="/servicos/{o["slug"]}/">{o["nome"]}</a>' for o in PROCS if o.get('medico','pedro') == p.get('medico','pedro') and bool(o.get('estetico')) == bool(p.get('estetico')) and o is not p) + (f'<a class="btn lined" style="padding:12px 20px;font-size:14px" href="/metabolismo-feminino/">Metabolismo feminino</a>' if p.get('medico')=='julia' else f'<a class="btn lined" style="padding:12px 20px;font-size:14px" href="/servicos/pequenas-cirurgias/">Pequenas cirurgias</a><a class="btn lined" style="padding:12px 20px;font-size:14px" href="/blog/bigode-chines/">Guia: bigode chinês</a>')
     refs_html = (f'<section class="pad-s"><div class="wrap narrow"><span class="kick" data-fade>Base científica</span><h2 data-split style="font-size:clamp(30px,3.6vw,44px)">O que dizem as diretrizes</h2>' + ''.join(f'<p data-fade>{x}</p>' for x in p['evid']) + '<details class="refs"><summary>Referências</summary><ol>' + ''.join(f'<li>{r}</li>' for r in p['refs']) + '</ol></details><p class="note">Revisado por Dr. Pedro Schmitz (CRM/SC 38229). Conteúdo informativo; não substitui a consulta.</p></div></section>\n\n') if p.get('refs') else ''
@@ -388,7 +391,7 @@ for p in PROCS:
   </div>
 </section>
 
-<section class="pad cr">
+{p.get('secao_extra','')}<section class="pad cr">
   <div class="wrap g2" style="align-items:start">
     <div><span class="kick" data-fade>Para quem é</span><h2 data-split>Quando costuma ser indicado</h2><ul class="chk" data-stagger>{li(p['para'])}</ul></div>
     <div><span class="kick" data-fade>{p.get('nao_kick','Quando não fazer')}</span><h2 data-split>{p.get('nao_titulo','Quando adiar ou evitar')}</h2><ul class="chk" data-stagger>{li(p['nao'])}</ul></div>
