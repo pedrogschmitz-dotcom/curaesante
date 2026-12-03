@@ -315,6 +315,9 @@ PROCS += NOVOS
 from _procs_tricologia import TRICO, LOBULO, TEMPOS_TRICO
 PROCS += TRICO + LOBULO
 TEMPOS.update(TEMPOS_TRICO)
+from _procs_unhas import UNHAS, TEMPOS_UNHAS
+PROCS += UNHAS
+TEMPOS.update(TEMPOS_UNHAS)
 
 # Imagens próprias (Canva IA, 25/11/2026) para páginas que usavam foto genérica
 _FOTO = {"laser-co2-fracionado": "/s/img/proc/laser-co2.jpg", "ultrassom-microfocado": "/s/img/proc/hifu.jpg", "laser-de-tulio-1927": "/s/img/proc/laser-tulio.jpg",
