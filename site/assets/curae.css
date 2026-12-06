@@ -467,16 +467,18 @@ h1,h2,h3{max-width:min(var(--hmax,100%),100%)}
 @keyframes vt-out{to{opacity:0;transform:translateY(-8px)}}
 @keyframes vt-in{from{opacity:0;transform:translateY(14px)}}
 
-/* Textura e cantos (Pedro, 06/12/2026): fundos com grão de papel, sem "cru" */
-:root{--r:28px;
---grao:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .27 0 0 0 0 .14 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
---grao-cl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .9 0 0 0 0 .82 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-body{background-image:var(--grao),radial-gradient(120% 80% at 15% 0%,rgba(234,228,218,.55),transparent 60%)}
-.cr{background-image:var(--grao),radial-gradient(110% 90% at 85% 10%,rgba(249,246,242,.6),transparent 65%)}
-.dk,#pil,.ctabox,.phead{background-image:var(--grao-cl),radial-gradient(120% 90% at 20% 0%,rgba(93,68,36,.35),transparent 60%)}
-.marq{background-image:var(--grao)}
-.card{background-image:var(--grao)}
-/* banners de topo com cantos inferiores arredondados; fotos e vídeos sempre arredondados */
+/* Textura (Pedro, 06/12/2026): areia com movimento lento nos fundos claros; cetim marrom nos escuros */
+:root{--r:28px;--areia:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='700'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0032 .026' numOctaves='3' seed='3' stitchTiles='stitch' result='r'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='1' seed='9' stitchTiles='stitch' result='g'/%3E%3CfeComposite in='r' in2='g' operator='arithmetic' k2='1' k3='.22' result='h'/%3E%3CfeDiffuseLighting in='h' surfaceScale='5' diffuseConstant='1.05' lighting-color='%23F7EBD8'%3E%3CfeDistantLight azimuth='225' elevation='48'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23f%29'/%3E%3C/svg%3E")}
+html{background-color:var(--off)}
+body{background:transparent}
+body:before{content:"";position:fixed;top:-760px;bottom:-760px;left:-140px;right:-140px;z-index:-1;pointer-events:none;background-color:#EFE6D8;background-image:var(--areia);background-size:1000px 700px;animation:areia-mov 80s ease-in-out infinite alternate;will-change:transform}
+@keyframes areia-mov{to{translate:-70px -40px}}
+.dk,.phead,#pil,.ctabox{position:relative;isolation:isolate}
+.dk:before,.phead:before,#pil:before,.ctabox:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:radial-gradient(closest-side,rgba(222,184,146,.22),rgba(222,184,146,.07) 55%,transparent);background-size:140% 120%;background-repeat:no-repeat;background-position:50% 40%;mix-blend-mode:screen}
+@media (prefers-reduced-motion:reduce){body:before{animation:none;transform:none}}
+.cr{background-color:rgba(226,214,196,.45)}
+.card,.cr .card{background-color:rgba(249,246,242,.72);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.dk,#pil,.ctabox,.phead{background-color:var(--escuro);background-image:url(/s/img/cetim.webp);background-size:cover;background-position:center}
 .hero,.phead{border-radius:0 0 40px 40px}
 main img:not([src*="logo"]):not(.hero .bg img),main video,.art figure img{border-radius:var(--r)}
 .ph img,.ph video,.cover img{border-radius:0}

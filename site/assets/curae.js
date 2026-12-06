@@ -310,3 +310,25 @@
   }), { rootMargin: '0px 0px -12% 0px', threshold: 0.25 });
   groups.forEach(g => io.observe(g));
 })();
+
+/* Fundo vivo (06/12/2026): areia com paralaxe na rolagem + reação ao mouse/inclinação; brilho do cetim acompanha */
+(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const st = document.createElement('style');
+  st.textContent = 'body:before{}\n.dk:before,.phead:before,#pil:before,.ctabox:before{}';
+  document.head.appendChild(st);
+  const rA = st.sheet.cssRules[0].style, rB = st.sheet.cssRules[1].style;
+  let tx = 0, ty = 0, cx = 0, cy = 0, sy = 0, csy = 0, run = false;
+  const kick = () => { if (!run) { run = true; requestAnimationFrame(tick); } };
+  addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; kick(); }, { passive: true });
+  addEventListener('deviceorientation', e => { if (e.gamma == null) return; tx = Math.max(-1, Math.min(1, e.gamma / 30)); ty = Math.max(-1, Math.min(1, (e.beta - 45) / 30)); kick(); }, { passive: true });
+  addEventListener('scroll', () => { sy = scrollY; kick(); }, { passive: true });
+  function tick() {
+    cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06; csy += (sy - csy) * 0.12;
+    const py = -((csy * 0.08) % 700);
+    rA.transform = `translate3d(${(cx * -26).toFixed(2)}px,${(py + cy * -16).toFixed(2)}px,0)`;
+    rB.backgroundPosition = `${(50 + cx * 28).toFixed(2)}% ${(40 + cy * 22).toFixed(2)}%`;
+    if (Math.abs(tx - cx) > 0.002 || Math.abs(ty - cy) > 0.002 || Math.abs(sy - csy) > 0.5) requestAnimationFrame(tick); else run = false;
+  }
+  sy = scrollY; kick();
+})();
