@@ -384,7 +384,7 @@ for p in PROCS:
     <p class="lead" data-in>{p['lead']}</p>
     <div class="ctas" data-in><a class="btn gold" href="{{{{WA:{WA.format(p['assunto'])}}}}}" target="_blank" rel="noopener">{{{{ICO_WA}}}} Agendar avaliação</a><a class="btn line" href="#como">Como é feito</a></div>
   </div>
-  <div class="ph tall" data-in><img src="{p['foto']}" alt="{ALT.get(p['foto'], '')}" width="1000" height="1250"></div>
+  <div class="ph tall" data-in><img fetchpriority="high" src="{p['foto']}" alt="{ALT.get(p['foto'], '')}" width="1000" height="1250"></div>
 </div></section>
 
 <section class="pad">

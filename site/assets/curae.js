@@ -52,7 +52,7 @@
     });
     const nav = document.createElement('div'); nav.className = 'carr-nav';
     nav.innerHTML = '<button type="button" class="carr-b" aria-label="Anterior">←</button><span class="carr-c"></span><div class="carr-dots"></div><button type="button" class="carr-b" aria-label="Próximo">→</button>';
-    el.innerHTML = ''; el.appendChild(vp); el.appendChild(nav);
+    el.replaceChildren(vp, nav);
     const dots = nav.querySelector('.carr-dots'), cnt = nav.querySelector('.carr-c');
     const n = items.length; let i = 0, timer = null, hover = false, vis = false;
     const per = () => { if (kind === 'step') return 1; const w = innerWidth; const k = kind === 'foto' ? (w < 700 ? 1 : w < 1000 ? 2 : 3) : (w < 700 ? 1 : w < 1100 ? 2 : 3); return Math.min(k, n); };

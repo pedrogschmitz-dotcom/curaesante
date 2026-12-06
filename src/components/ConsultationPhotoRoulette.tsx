@@ -86,8 +86,7 @@ const ConsultationPhotoRoulette = () => {
         onKeyDown={onKeyDown}
       >
         {orderedImages
-          .slice()
-          .reverse()
+          .toReversed()
           .map((image, reverseIndex) => {
             const layer = 2 - reverseIndex;
 

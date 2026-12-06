@@ -51,6 +51,7 @@ const PortaoDeSenha = ({ onUnlock }: { onUnlock: () => void }) => {
           <form onSubmit={tentar} className="w-full space-y-3">
             <Input
               type="password"
+              autoComplete="current-password"
               value={senha}
               onChange={(e) => {
                 setSenha(e.target.value);

@@ -120,6 +120,8 @@ ${preload ? `<link rel="preload" as="image" href="${toWebp(preload)}" fetchprior
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@300..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/s/curae.css?v=${VER}">
+<script>try{if(sessionStorage.getItem('cs_pre')==='1')document.documentElement.classList.add('pre-seen')}catch(e){}</script>
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/estudio/*","/orcamento/*","/s/*","/*.pdf"]}},{"not":{"selector_matches":"[target=_blank], [download]"}}]},"eagerness":"moderate"}]}</script>
 <script type="application/ld+json">${JSON.stringify(graph)}</script>
 <script>window.CURAE_CFG=${JSON.stringify({ ga4: CFG.ga4 || '', metaPixel: CFG.metaPixel || '' })}</script>
 </head>

@@ -456,3 +456,28 @@ h1,h2,h3{max-width:min(var(--hmax,100%),100%)}
 /* Vídeos verticais (tour da clínica, Dra. Júlia) */
 .vid{max-width:380px;margin:0 auto;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(42,31,20,.22);background:var(--escuro)}
 .vid video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
+
+/* Modern Web Guidance (06/12/2026): transição suave entre páginas + sem flash do preloader */
+.pre-seen #pre{display:none}
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+#brand{view-transition-name:site-header}
+::view-transition-old(root){animation:.28s cubic-bezier(.4,0,1,1) both vt-out}
+::view-transition-new(root){animation:.42s cubic-bezier(0,0,.2,1) both vt-in}
+@keyframes vt-out{to{opacity:0;transform:translateY(-8px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(14px)}}
+
+/* Textura e cantos (Pedro, 06/12/2026): fundos com grão de papel, sem "cru" */
+:root{--r:28px;
+--grao:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .27 0 0 0 0 .14 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+--grao-cl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .9 0 0 0 0 .82 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body{background-image:var(--grao),radial-gradient(120% 80% at 15% 0%,rgba(234,228,218,.55),transparent 60%)}
+.cr{background-image:var(--grao),radial-gradient(110% 90% at 85% 10%,rgba(249,246,242,.6),transparent 65%)}
+.dk,#pil,.ctabox,.phead{background-image:var(--grao-cl),radial-gradient(120% 90% at 20% 0%,rgba(93,68,36,.35),transparent 60%)}
+.marq{background-image:var(--grao)}
+.card{background-image:var(--grao)}
+/* banners de topo com cantos inferiores arredondados; fotos e vídeos sempre arredondados */
+.hero,.phead{border-radius:0 0 40px 40px}
+main img:not([src*="logo"]):not(.hero .bg img),main video,.art figure img{border-radius:var(--r)}
+.ph img,.ph video,.cover img{border-radius:0}
+@media (max-width:760px){.hero,.phead{border-radius:0 0 28px 28px}}
