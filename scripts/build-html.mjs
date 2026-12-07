@@ -95,6 +95,7 @@ const MEDICOS_LD = [
   { '@type': 'Physician', '@id': `${SITE}/#dra-julia`, name: 'Dra. Júlia Schmitz', identifier: 'CRM/SC 34242', worksFor: { '@id': `${SITE}/#clinica` }, sameAs: ['https://www.instagram.com/drajulialongo/'] },
 ];
 
+const FONTES = readFileSync(path.join(ROOT, 'site/assets/fonts/fonts.css'), 'utf8').replace(/\s+/g, ' ');
 function layout({ title, description, url, nav, body, cta = true, pre = false, ld = [], ogImage = '/og-image.jpg', ogType = 'website', light = false, crumbs = null, preload = null }) {
   const graph = { '@context': 'https://schema.org', '@graph': [CLINICA_LD, ...ld, ...(crumbs ? [crumbLd(crumbs)] : [])] };
   body = toWebp(body);
@@ -118,8 +119,8 @@ ${preload ? `<link rel="preload" as="image" href="${toWebp(preload)}" fetchprior
 <meta property="og:type" content="${ogType}"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Curae Santé">
 <meta property="og:url" content="${SITE}${url}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="${SITE}${ogImage}"><meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@300..800&display=swap" rel="stylesheet">
+<link rel="preload" href="/s/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/s/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>${FONTES}</style>
 <link rel="stylesheet" href="/s/curae.css?v=${VER}">
 <script>try{if(sessionStorage.getItem('cs_pre')==='1')document.documentElement.classList.add('pre-seen')}catch(e){}</script>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/estudio/*","/orcamento/*","/s/*","/*.pdf"]}},{"not":{"selector_matches":"[target=_blank], [download]"}}]},"eagerness":"moderate"}]}</script>
