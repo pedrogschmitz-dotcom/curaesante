@@ -468,14 +468,13 @@ h1,h2,h3{max-width:min(var(--hmax,100%),100%)}
 @keyframes vt-in{from{opacity:0;transform:translateY(14px)}}
 
 /* Fundo (Pedro, 07/12/2026): sem areia nem efeitos de movimento (pesavam). Bege claro com quadriculado bem leve,
-   como papel milimetrado; cetim marrom contínuo nas seções escuras (preso à tela, sem emenda entre uma seção e outra). */
+   como papel milimetrado; cetim marrom contínuo nas seções escuras: textura espelhada sem emenda, alinhada pela posição na página (JS define --cy), sem efeito de rolagem. */
 :root{--r:28px;--quad:linear-gradient(rgba(93,68,36,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(93,68,36,.045) 1px,transparent 1px)}
 html{background-color:#F7F2EA}
 body{background-color:#F7F2EA;background-image:var(--quad);background-size:22px 22px;background-position:-1px -1px}
 .cr{background-color:rgba(232,222,206,.42);background-image:var(--quad);background-size:22px 22px;background-position:-1px -1px}
 .card,.cr .card{background-color:rgba(252,250,246,.94)}
-.dk,#pil,.ctabox,.phead{position:relative;isolation:isolate;background-color:var(--escuro);background-image:url(/s/img/cetim.webp);background-size:cover;background-position:center;background-attachment:fixed}
-@supports (-webkit-touch-callout:none){.dk,#pil,.ctabox,.phead{background-attachment:scroll;background-size:100% auto;background-repeat:repeat-y}}
+.dk,#pil,.ctabox,.phead{position:relative;isolation:isolate;background-color:var(--escuro);background-image:url(/s/img/cetim-tile.webp);background-size:100% auto;background-repeat:repeat-y;background-position:center var(--cy,0px)}
 .hero,.phead{border-radius:0 0 40px 40px}
 main img:not([src*="logo"]):not(.hero .bg img),main video,.art figure img{border-radius:var(--r)}
 .ph img,.ph video,.cover img{border-radius:0}

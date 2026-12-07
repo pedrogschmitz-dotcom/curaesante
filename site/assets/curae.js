@@ -310,3 +310,14 @@
   }), { rootMargin: '0px 0px -12% 0px', threshold: 0.25 });
   groups.forEach(g => io.observe(g));
 })();
+
+/* Cetim contínuo (07/12/2026): cada seção escura recebe o deslocamento da sua posição na página, então a textura
+   (espelhada, sem emenda) continua de uma seção para a outra. Só recalcula quando o layout muda, nunca na rolagem. */
+(() => {
+  const sel = '.dk,#pil,.ctabox,.phead';
+  const ajustar = () => { document.querySelectorAll(sel).forEach(el => { const y = el.getBoundingClientRect().top + scrollY; el.style.setProperty('--cy', (-Math.round(y)) + 'px'); }); };
+  let t; const agendar = () => { clearTimeout(t); t = setTimeout(ajustar, 120); };
+  ajustar(); addEventListener('load', ajustar); addEventListener('resize', agendar, { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustar);
+  if (window.ResizeObserver) new ResizeObserver(agendar).observe(document.body);
+})();
