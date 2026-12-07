@@ -140,7 +140,7 @@ p{margin-bottom:16px}
 
 /* trilho horizontal */
 #pil{overflow:hidden;background:var(--escuro);color:var(--creme)}
-#pil .head{padding:clamp(80px,10vw,120px) 0 40px}
+#pil .head{padding:clamp(80px,10vw,120px) 24px 40px}
 #rail{display:flex;gap:22px;padding:0 24px 110px;width:max-content}
 #rail .card{width:min(400px,80vw);flex:none;min-height:420px;display:flex;flex-direction:column}
 #rail .card .ico{width:58px;height:58px;border-radius:50%;border:1px solid var(--dour);display:grid;place-items:center;margin-bottom:auto;color:var(--dour);font-family:"Gloock";font-size:26px}
