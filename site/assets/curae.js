@@ -4,13 +4,13 @@
   const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pad = n => String(n).padStart(2, '0');
   const PATH = location.pathname;
-  const JULIA = /julia|emagrecimento|menopausa|investigacao-metabolica|metabolismo-feminino/.test(PATH);
+  const JULIA = /julia|emagrec|menopausa|investigacao-metabolica|metabolismo-feminino|canetas|obesidade|sanfona|pos-parto|massa-muscular|compulsao|lipedema|insulina|pre-diabetes|gordura-no-figado|colesterol|acido-urico|hipotireoidismo|cansaco|ovario|perimenopausa|reposicao-hormonal|libido|check-up/.test(PATH);
   const HOME = PATH === '/' || PATH === '/index.html';
   const I = n => '/s/img/' + n + '.webp';
   const POOL = JULIA ? [
     [/escuta|conversa|consulta|avalia|hist/i, ['dra-julia', 'consultorio']],
     [/exame|investiga|laborat/i, ['proc/metabolica', 'proc/metabolismo-feminino']],
-    [/plano|aliment|tratamento|conjunto/i, ['proc/emagrecimento', 'proc/menopausa']],
+    [/plano|aliment|tratamento|conjunto|decis|inicio|início|prote|manuten/i, ['proc/emagrecimento', 'proc/menopausa']],
     [/retorno|acompanha|cuidado|efeito/i, ['recepcao', 'consultorio']],
     [/./, ['consultorio', 'recepcao', 'dra-julia']]
   ] : HOME ? [
