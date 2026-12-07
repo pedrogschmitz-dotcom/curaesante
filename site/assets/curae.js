@@ -340,12 +340,12 @@
   const cv = document.createElement('canvas'); cv.id = 'areia-graos'; cv.setAttribute('aria-hidden', 'true');
   document.body.prepend(cv);
   const ctx = cv.getContext('2d');
-  let W = 0, H = 0, dpr = 1, G = [], run = false, px = -9999, py = -9999, pAtivo = false, ultY = scrollY, gx = 0, gy = 0;
+  let W = 0, H = 0, dpr = 1, G = [], run = false, imp = 0, ultT = 0, px = -9999, py = -9999, pAtivo = false, ultY = scrollY, gx = 0, gy = 0;
   const COR = ['rgba(160,128,92,.34)', 'rgba(196,168,132,.40)', 'rgba(255,250,240,.55)', 'rgba(140,110,78,.26)'];
   function montar() {
-    dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+    dpr = 1; W = innerWidth; H = innerHeight;
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.min(1400, Math.round(W * H / 1100)); G = [];
+    const leve = matchMedia('(pointer: coarse)').matches || W < 800; const n = Math.min(leve ? 220 : 520, Math.round(W * H / (leve ? 2400 : 2600))); G = [];
     for (let i = 0; i < n; i++) { const x = Math.random() * W, y = Math.random() * H; G.push({ hx: x, hy: y, x, y, vx: 0, vy: 0, r: Math.random() < .85 ? .8 : 1.3, c: COR[i % 4] }); }
     desenhar();
   }
@@ -354,23 +354,24 @@
     for (const g of G) { ctx.fillStyle = g.c; ctx.fillRect(g.x, g.y, g.r, g.r); }
   }
   const kick = () => { if (!run) { run = true; requestAnimationFrame(tick); } };
-  function tick() {
-    let energia = 0; const R = 70, R2 = R * R;
+  function tick(t) {
+    if (t - ultT < 30) { requestAnimationFrame(tick); return; } ultT = t;
+    let energia = 0; const R = 70, R2 = R * R; const im = imp; imp *= 0.5;
     for (const g of G) {
       let ax = (g.hx + gx - g.x) * 0.045, ay = (g.hy + gy - g.y) * 0.045;
       if (pAtivo) { const dx = g.x - px, dy = g.y - py, d2 = dx * dx + dy * dy; if (d2 < R2 && d2 > .01) { const d = Math.sqrt(d2), f = (1 - d / R) * 2.4; ax += dx / d * f; ay += dy / d * f; } }
+      if (im) ay -= im * (0.5 + g.r * 0.4);
       g.vx = (g.vx + ax) * 0.86; g.vy = (g.vy + ay) * 0.86; g.x += g.vx; g.y += g.vy;
       energia += Math.abs(g.vx) + Math.abs(g.vy);
     }
     desenhar();
-    if (energia > G.length * 0.004 || pAtivo) requestAnimationFrame(tick); else run = false;
+    if (energia > G.length * 0.01 || pAtivo || Math.abs(imp) > 0.05) requestAnimationFrame(tick); else run = false;
   }
   addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; pAtivo = true; kick(); }, { passive: true });
   addEventListener('pointerdown', e => { px = e.clientX; py = e.clientY; pAtivo = true; kick(); }, { passive: true });
   ['pointerup', 'pointercancel', 'pointerleave', 'blur'].forEach(ev => addEventListener(ev, () => { pAtivo = false; kick(); }, { passive: true }));
-  addEventListener('touchmove', e => { const t = e.touches[0]; if (t) { px = t.clientX; py = t.clientY; pAtivo = true; kick(); } }, { passive: true });
   addEventListener('touchend', () => { pAtivo = false; kick(); }, { passive: true });
-  addEventListener('scroll', () => { const d = scrollY - ultY; ultY = scrollY; const imp = Math.max(-14, Math.min(14, d * 0.18)); for (const g of G) g.vy -= imp * (0.5 + g.r * 0.4); kick(); }, { passive: true });
+  addEventListener('scroll', () => { const d = scrollY - ultY; ultY = scrollY; imp = Math.max(-6, Math.min(6, imp + d * 0.06)); kick(); }, { passive: true });
   addEventListener('deviceorientation', e => { if (e.gamma == null) return; gx = Math.max(-1, Math.min(1, e.gamma / 35)) * 10; gy = Math.max(-1, Math.min(1, (e.beta - 45) / 35)) * 10; kick(); }, { passive: true });
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(montar, 200); }, { passive: true });
   montar();

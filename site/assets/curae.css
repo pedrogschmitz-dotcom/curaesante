@@ -477,7 +477,7 @@ body:before{content:"";position:fixed;top:-760px;bottom:-760px;left:-140px;right
 .dk:before,.phead:before,#pil:before,.ctabox:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:radial-gradient(closest-side,rgba(222,184,146,.22),rgba(222,184,146,.07) 55%,transparent);background-size:140% 120%;background-repeat:no-repeat;background-position:50% 40%;mix-blend-mode:screen}
 @media (prefers-reduced-motion:reduce){body:before{animation:none;transform:none}}
 .cr{background-color:rgba(226,214,196,.45)}
-.card,.cr .card{background-color:rgba(249,246,242,.72);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.card,.cr .card{background-color:rgba(249,246,242,.86)}
 .dk,#pil,.ctabox,.phead{background-color:var(--escuro);background-image:url(/s/img/cetim.webp);background-size:cover;background-position:center}
 .hero,.phead{border-radius:0 0 40px 40px}
 main img:not([src*="logo"]):not(.hero .bg img),main video,.art figure img{border-radius:var(--r)}
