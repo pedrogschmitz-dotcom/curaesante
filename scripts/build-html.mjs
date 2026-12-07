@@ -293,7 +293,7 @@ write(`${INDEXNOW}.txt`, INDEXNOW);
 - Médicos: Dr. Pedro Schmitz (CRM/SC 38229): pele, cabelo, unhas, harmonização facial e pequenas cirurgias de pele (cisto, lipoma, pintas, unha encravada, verrugas, biópsia). Dra. Júlia Schmitz (CRM/SC 34242): emagrecimento, metabolismo, alimentação e saúde hormonal feminina (perimenopausa, menopausa, insônia).
 - Conteúdo informativo, revisado pela equipe médica. Não substitui consulta; a indicação de qualquer tratamento é feita em avaliação individual.
 
-${grupo('Páginas principais', ['/', '/sobre/', '/equipe/', '/equipe/dr-pedro-schmitz/', '/equipe/dra-julia-schmitz/', '/servicos/', '/procedimentos/', '/clinica-medica-kobrasol-sao-jose/', '/contato/', '/faq/'])}
+${grupo('Páginas principais', ['/', '/sobre/', '/equipe/', '/equipe/dr-pedro-schmitz/', '/equipe/dra-julia-schmitz/', '/servicos/', '/procedimentos/', '/clinica-medica-kobrasol-sao-jose/', '/clinica-de-pele-e-saude-florianopolis/', '/clinica-de-pele-e-saude-palhoca/', '/clinica-de-pele-e-saude-biguacu/', '/contato/', '/faq/'])}
 ${grupo('Procedimentos e tratamentos', [...procs, '/metabolismo-feminino/'])}
 ${grupo('Guias por queixa', guias.map(g => `/blog/${g.slug}/`))}
 ${grupo('Artigos do blog', posts.map(p => `/blog/${p.slug}/`))}`;

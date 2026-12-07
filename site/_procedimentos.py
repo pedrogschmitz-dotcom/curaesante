@@ -333,6 +333,23 @@ ALT = {"/s/img/proc/laser-co2.jpg": "Aplicação de laser fracionado no rosto de
 
 ALT.update(FOTOS_PELE)
 
+# Vídeos dos reels do Dr. Pedro nas páginas do tema (Pedro, 07/12/2026)
+VIDEOS = {
+ "lipoma": ("reel-lipoma-cisto", "Lipoma ou cisto sebáceo? O Dr. Pedro explica em 30 segundos"),
+ "retirada-de-cisto-lipoma-e-pintas": ("reel-lipoma-cisto", "Lipoma ou cisto sebáceo? O Dr. Pedro explica em 30 segundos"),
+ "hidradenite-supurativa": ("reel-hidradenite-furunculo", "Furúnculo ou hidradenite? O Dr. Pedro explica"),
+ "dermatite-atopica": ("reel-dermatite-atopica", "Pele seca ou dermatite atópica? O Dr. Pedro explica"),
+ "pele-madura": ("reel-pele-madura", "Depois dos 50, o creme parou de funcionar? O Dr. Pedro explica"),
+}
+def video_html(slug):
+    v = VIDEOS.get(slug)
+    if not v: return ''
+    f, leg = v
+    return (f'<section class="pad-s"><div class="wrap narrow" style="text-align:center"><span class="kick" data-fade>Em vídeo</span>'
+            f'<h2 data-split style="font-size:clamp(28px,3.4vw,40px)">{leg}</h2>'
+            f'<div class="vid" data-clip style="max-width:360px;margin:22px auto 0"><video src="/s/img/video/{f}.mp4" poster="/s/img/video/{f}.jpg" controls playsinline preload="none" aria-label="Vídeo: {leg}"></video></div>'
+            f'<p class="note" style="margin-top:12px">Conteúdo educativo publicado no Instagram @drpedroschmitz. Não substitui a consulta.</p></div></section>\n\n')
+
 def li(items): return ''.join(f'<li>{x}</li>' for x in items)
 
 for p in PROCS:
@@ -399,7 +416,7 @@ for p in PROCS:
   </div>
 </section>
 
-{p.get('secao_extra','')}<section class="pad cr">
+{video_html(p['slug'])}{p.get('secao_extra','')}<section class="pad cr">
   <div class="wrap g2" style="align-items:start">
     <div><span class="kick" data-fade>Para quem é</span><h2 data-split>Quando costuma ser indicado</h2><ul class="chk" data-stagger>{li(p['para'])}</ul></div>
     <div><span class="kick" data-fade>{p.get('nao_kick','Quando não fazer')}</span><h2 data-split>{p.get('nao_titulo','Quando adiar ou evitar')}</h2><ul class="chk" data-stagger>{li(p['nao'])}</ul></div>
