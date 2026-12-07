@@ -15,11 +15,23 @@ _LINKS = [
  ("/servicos/ovario-policistico/", "Ovário policístico (SOP)"), ("/servicos/perimenopausa/", "Perimenopausa"),
  ("/servicos/menopausa-precoce/", "Menopausa precoce"), ("/servicos/reposicao-hormonal-na-menopausa/", "Reposição hormonal"),
  ("/servicos/menopausa-e-insonia/", "Menopausa e insônia"), ("/servicos/libido-baixa-na-mulher/", "Libido baixa"),
- ("/servicos/check-up-da-mulher/", "Check-up da mulher"), ("/metabolismo-feminino/", "Metabolismo feminino"),
+ ("/servicos/check-up-da-mulher/", "Check-up da mulher"),
+ ("/servicos/check-up-esportivo/", "Check-up esportivo"),
+ ("/servicos/acompanhamento-para-corredores/", "Corrida e maratona"),
+ ("/servicos/acompanhamento-para-triatletas/", "Triatlo"),
+ ("/servicos/musculacao-e-hipertrofia/", "Musculação e hipertrofia"),
+ ("/servicos/perder-gordura-e-ganhar-musculo/", "Perder gordura e ganhar músculo"),
+ ("/servicos/suplementos-esportivos/", "Suplementos esportivos"),
+ ("/servicos/nutricao-para-provas/", "Nutrição para provas"),
+ ("/servicos/ferro-e-anemia-no-atleta/", "Ferro e anemia no atleta"),
+ ("/servicos/deficit-de-energia-no-esporte/", "Déficit de energia no esporte"),
+ ("/servicos/overtraining-e-recuperacao/", "Overtraining e recuperação"),
+ ("/servicos/anabolizantes-riscos/", "Anabolizantes: riscos"),
+ ("/metabolismo-feminino/", "Metabolismo feminino"),
 ]
 _CHIPS = ''.join(f'<a class="btn lined" style="padding:12px 20px;font-size:14px" href="{u}">{n}</a>' for u, n in _LINKS)
 HUB_JULIA = (f'<section class="pad-s cr"><div class="wrap"><span class="kick" data-fade>Com a Dra. Júlia</span>'
-             f'<h2 data-split style="font-size:clamp(30px,3.6vw,44px)">Emagrecimento, metabolismo e saúde da mulher</h2>'
+             f'<h2 data-split style="font-size:clamp(30px,3.6vw,44px)">Emagrecimento, metabolismo, saúde da mulher e esporte</h2>'
              f'<p data-fade>Cada tema tem uma página com causas, exames, opções de tratamento e perguntas frequentes:</p>'
              f'<div class="chips" style="margin-top:16px" data-fade>{_CHIPS}</div></div></section>\n\n')
 CHIPS_JULIA = _CHIPS

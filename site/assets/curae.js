@@ -4,7 +4,7 @@
   const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pad = n => String(n).padStart(2, '0');
   const PATH = location.pathname;
-  const JULIA = /julia|emagrec|menopausa|investigacao-metabolica|metabolismo-feminino|canetas|obesidade|sanfona|pos-parto|massa-muscular|compulsao|lipedema|insulina|pre-diabetes|gordura-no-figado|colesterol|acido-urico|hipotireoidismo|cansaco|ovario|perimenopausa|reposicao-hormonal|libido|check-up/.test(PATH);
+  const JULIA = /julia|emagrec|menopausa|investigacao-metabolica|metabolismo-feminino|canetas|obesidade|sanfona|pos-parto|massa-muscular|compulsao|lipedema|insulina|pre-diabetes|gordura-no-figado|colesterol|acido-urico|hipotireoidismo|cansaco|ovario|perimenopausa|reposicao-hormonal|libido|check-up|esportiv|corredores|triatletas|musculacao|ganhar-musculo|nutricao-para-provas|atleta|energia-no-esporte|overtraining|anabolizantes/.test(PATH);
   const HOME = PATH === '/' || PATH === '/index.html';
   const I = n => '/s/img/' + n + '.webp';
   const POOL = JULIA ? [

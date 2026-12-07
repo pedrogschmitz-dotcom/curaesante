@@ -324,6 +324,9 @@ TEMPOS.update(TEMPOS_PELE)
 from _procs_julia import JULIA, TEMPOS_JULIA, FOTOS_JULIA
 PROCS += JULIA
 TEMPOS.update(TEMPOS_JULIA)
+from _procs_julia_esporte import ESPORTE, TEMPOS_ESPORTE
+PROCS += ESPORTE
+TEMPOS.update(TEMPOS_ESPORTE)
 from _procs_esteticos2 import ESTETICOS2, TEMPOS_ESTETICOS2
 PROCS += ESTETICOS2
 TEMPOS.update(TEMPOS_ESTETICOS2)
@@ -359,6 +362,12 @@ def video_html(slug):
 
 def li(items): return ''.join(f'<li>{x}</li>' for x in items)
 
+def _h1size(h):
+    # palavra longa (ex.: "Acompanhamento", "Bioestimuladores") não pode vazar da coluna (07/12/2026)
+    L = max(len(w) for w in h.split())
+    mx = min(80, int(540 / (0.56 * L))) if L >= 11 else 80
+    mob = min(40, int(330 / (0.56 * L))) if L >= 11 else 40
+    return f"clamp({mob}px,5.6vw,{mx}px)"
 def _curto(tt):
     # Google corta títulos acima de ~60-65 caracteres (varredura 07/12/2026)
     for cut in (", perto de Florianópolis", " | Curae Santé", " em São José/SC"):
@@ -418,7 +427,7 @@ for p in PROCS:
   <div>
     <div class="crumbs" data-in><a href="/">Início</a> · <a href="/procedimentos/">Procedimentos</a> · {p['nome']}</div>
     <span class="kick" data-in>{p['kick']}</span>
-    <h1 style="font-size:clamp(40px,5.6vw,80px)">{p.get('h1', p['nome'])}</h1>
+    <h1 style="font-size:{_h1size(p.get('h1', p['nome']))}">{p.get('h1', p['nome'])}</h1>
     <p class="lead" data-in>{p['lead']}</p>
     <div class="ctas" data-in><a class="btn gold" href="{{{{WA:{WA.format(p['assunto'])}}}}}" target="_blank" rel="noopener">{{{{ICO_WA}}}} Agendar avaliação</a><a class="btn line" href="#como">Como é feito</a></div>
   </div>
