@@ -74,3 +74,10 @@ A redução de 15–20% do peso corporal em adultos com obesidade é, clinicamen
 ---
 
 Se você considera tirzepatida ou qualquer outro medicamento para emagrecimento, o ponto de partida correto é uma consulta médica com avaliação metabólica completa — não uma prescrição rápida e nenhum acompanhamento. A ferramenta existe. Usar bem é o que faz a diferença.
+
+## Referências
+- Jastreboff et al. Tirzepatide once weekly for the treatment of obesity (SURMOUNT-1). N Engl J Med, 2022. https://pubmed.ncbi.nlm.nih.gov/35658024/
+- Garvey et al. Tirzepatide once weekly for the treatment of obesity in people with type 2 diabetes (SURMOUNT-2). Lancet, 2023. https://pubmed.ncbi.nlm.nih.gov/37385275/
+- Aronne et al. Continued treatment with tirzepatide for maintenance of weight reduction in adults with obesity (SURMOUNT-4). JAMA, 2024. https://pubmed.ncbi.nlm.nih.gov/38078870/
+- Wilding et al. Once-weekly semaglutide in adults with overweight or obesity (STEP 1). N Engl J Med, 2021. https://pubmed.ncbi.nlm.nih.gov/33567185/
+- Wilding et al. Weight regain and cardiometabolic effects after withdrawal of semaglutide: the STEP 1 trial extension. Diabetes Obes Metab, 2022. https://pubmed.ncbi.nlm.nih.gov/35441470/

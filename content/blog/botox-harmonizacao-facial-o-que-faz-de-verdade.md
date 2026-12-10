@@ -73,3 +73,12 @@ Antes de concordar com qualquer procedimento estético, algumas perguntas são e
 ---
 
 Procedimentos estéticos bem indicados e bem executados são seguros, reversíveis e podem fazer diferença real em como alguém se sente. A chave está na combinação de avaliação médica honesta, indicação fundamentada e expectativas alinhadas com o que a medicina pode — e não pode — oferecer.
+
+## Referências
+- Carruthers et al. Multicenter, double-blind, randomized, placebo-controlled study of botulinum toxin type A for glabellar lines. J Am Acad Dermatol, 2002. https://pubmed.ncbi.nlm.nih.gov/12063480/
+- Sundaram et al. Global Aesthetics Consensus: botulinum toxin type A, evidence-based review and consensus recommendations. Plast Reconstr Surg, 2016. https://pubmed.ncbi.nlm.nih.gov/26910696/
+- Sundaram et al. Global Aesthetics Consensus: hyaluronic acid fillers and botulinum toxin type A, recommendations for combined treatment. Plast Reconstr Surg, 2016. https://pubmed.ncbi.nlm.nih.gov/27119917/
+- Signorini et al. Global Aesthetics Consensus: avoidance and management of complications from hyaluronic acid fillers. Plast Reconstr Surg, 2016. https://pubmed.ncbi.nlm.nih.gov/27219265/
+- DeLorenzi. Complications of injectable fillers, part 2: vascular complications. Aesthet Surg J, 2014. https://pubmed.ncbi.nlm.nih.gov/24692598/
+
+Este conteúdo é informativo e não substitui avaliação médica individualizada.

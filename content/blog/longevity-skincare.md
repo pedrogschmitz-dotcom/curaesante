@@ -181,3 +181,13 @@ Cuidar da pele pra envelhecer bem é um projeto de décadas, não uma compra de 
 ---
 
 *Este conteúdo é informativo e não substitui consulta médica presencial. Resultados variam individualmente. Avaliação médica é obrigatória antes de qualquer intervenção ou prescrição.*
+
+## Referências
+- Hughes et al. Sunscreen and prevention of skin aging: a randomized trial. Ann Intern Med, 2013. https://pubmed.ncbi.nlm.nih.gov/23732711/
+- Flament et al. Effect of the sun on visible clinical signs of aging in Caucasian skin. Clin Cosmet Investig Dermatol, 2013. https://pubmed.ncbi.nlm.nih.gov/24101874/
+- Varani et al. Decreased collagen production in chronologically aged skin. Am J Pathol, 2006. https://pubmed.ncbi.nlm.nih.gov/16723701/
+- Weiss et al. Topical tretinoin improves photoaged skin: a double-blind vehicle-controlled study. JAMA, 1988. https://pubmed.ncbi.nlm.nih.gov/3336176/
+- Kafi et al. Improvement of naturally aged skin with vitamin A (retinol). Arch Dermatol, 2007. https://pubmed.ncbi.nlm.nih.gov/17515510/
+- Man et al. Optimization of physiological lipid mixtures for barrier repair. J Invest Dermatol, 1996. https://pubmed.ncbi.nlm.nih.gov/8618046/
+- Guyuron et al. Factors contributing to the facial aging of identical twins. Plast Reconstr Surg, 2009. https://pubmed.ncbi.nlm.nih.gov/19337100/
+- Sundelin et al. Cues of fatigue: effects of sleep deprivation on facial appearance. Sleep, 2013. https://pubmed.ncbi.nlm.nih.gov/23997369/

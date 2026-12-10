@@ -83,3 +83,11 @@ Efeitos colaterais mais comuns: edema e equimose no local da aplicação, geralm
 ---
 
 Bioestimuladores de colágeno são uma das ferramentas mais inteligentes da medicina estética contemporânea quando bem indicados — justamente porque trabalham com a biologia do organismo, não apenas ao redor dela. A expectativa certa, o planejamento adequado e o acompanhamento ao longo do processo fazem toda a diferença no resultado final.
+
+## Referências
+- Fitzgerald, Vleggaar. Facial volume restoration of the aging face with poly-L-lactic acid. Dermatol Ther, 2011. https://pubmed.ncbi.nlm.nih.gov/21276155/
+- Goldberg et al. Single-arm study for the characterization of human tissue response to injectable poly-L-lactic acid. Dermatol Surg, 2013. https://pubmed.ncbi.nlm.nih.gov/23464798/
+- Kadouch. Calcium hydroxylapatite: a review on safety and complications. J Cosmet Dermatol, 2017. https://pubmed.ncbi.nlm.nih.gov/28247924/
+- Goldie et al. Global consensus guidelines for the injection of diluted and hyperdiluted calcium hydroxylapatite for skin tightening. Dermatol Surg, 2018. https://pubmed.ncbi.nlm.nih.gov/30358631/
+
+Este conteúdo é informativo e não substitui avaliação médica individualizada.
