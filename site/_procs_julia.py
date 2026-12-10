@@ -27,6 +27,7 @@ _LINKS = [
  ("/servicos/deficit-de-energia-no-esporte/", "Déficit de energia no esporte"),
  ("/servicos/overtraining-e-recuperacao/", "Overtraining e recuperação"),
  ("/servicos/anabolizantes-riscos/", "Anabolizantes: riscos"),
+ ("/servicos/vitamina-d/", "Vitamina D"),
  ("/metabolismo-feminino/", "Metabolismo feminino"),
 ]
 _CHIPS = ''.join(f'<a class="btn lined" style="padding:12px 20px;font-size:14px" href="{u}">{n}</a>' for u, n in _LINKS)

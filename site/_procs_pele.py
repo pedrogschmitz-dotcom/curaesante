@@ -13,6 +13,9 @@ _LINKS = [
  ("/servicos/manchas-brancas-em-crianca/", "Manchas brancas em criança"), ("/servicos/pintas-em-crianca/", "Pintas em criança"),
  ("/servicos/cancer-de-pele/", "Câncer de pele e ceratose actínica"), ("/servicos/pele-madura/", "Pele madura"),
  ("/servicos/estrias/", "Estrias"),
+ ("/servicos/melanoma/", "Melanoma"), ("/servicos/manchas-de-sol/", "Manchas de sol"), ("/servicos/pele-oleosa/", "Pele oleosa e poros"),
+ ("/servicos/queloide/", "Queloide"), ("/servicos/foliculite-e-pelos-encravados/", "Foliculite e pelos encravados"),
+ ("/servicos/dermatite-de-contato/", "Dermatite de contato"), ("/servicos/xantelasma/", "Xantelasma"), ("/servicos/escabiose/", "Escabiose (sarna)"),
 ]
 _CHIPS = ''.join(f'<a class="btn lined" style="padding:12px 20px;font-size:14px" href="{u}">{n}</a>' for u, n in _LINKS)
 HUB_PELE = (f'<section class="pad-s cr"><div class="wrap"><span class="kick" data-fade>Doenças de pele</span>'

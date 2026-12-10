@@ -2,8 +2,8 @@
 import json, os
 
 MED = {
- 'pedro': {'nome': 'Dr. Pedro Schmitz', 'crm': 'CRM/SC 38229', 'perfil': '/equipe/dr-pedro-schmitz/', 'curto': 'o Dr. Pedro', 'wa': 'Olá! Quero agendar uma avaliação com o Dr. Pedro Schmitz sobre {}.'},
- 'julia': {'nome': 'Dra. Júlia Schmitz', 'crm': 'CRM/SC 34242', 'perfil': '/equipe/dra-julia-schmitz/', 'curto': 'a Dra. Júlia', 'wa': 'Olá! Quero agendar uma consulta com a Dra. Júlia Schmitz sobre {}.'},
+ 'pedro': {'nome': 'Dr. Pedro Schmitz', 'id': 'dr-pedro', 'crm': 'CRM/SC 38229', 'perfil': '/equipe/dr-pedro-schmitz/', 'curto': 'o Dr. Pedro', 'wa': 'Olá! Quero agendar uma avaliação com o Dr. Pedro Schmitz sobre {}.'},
+ 'julia': {'nome': 'Dra. Júlia Longo Rodrigues Schmitz', 'id': 'dra-julia', 'crm': 'CRM/SC 34242', 'perfil': '/equipe/dra-julia-schmitz/', 'curto': 'a Dra. Júlia', 'wa': 'Olá! Quero agendar uma consulta com a Dra. Júlia Schmitz sobre {}.'},
 }
 
 PROCS = [
@@ -330,6 +330,9 @@ TEMPOS.update(TEMPOS_ESPORTE)
 from _procs_esteticos2 import ESTETICOS2, TEMPOS_ESTETICOS2
 PROCS += ESTETICOS2
 TEMPOS.update(TEMPOS_ESTETICOS2)
+from _procs_pele2 import PELE2, JULIA2, TEMPOS_PELE2
+PROCS += PELE2 + JULIA2
+TEMPOS.update(TEMPOS_PELE2)
 
 # Imagens próprias (Canva IA, 25/11/2026) para páginas que usavam foto genérica
 _FOTO = {"laser-co2-fracionado": "/s/img/proc/laser-co2.jpg", "ultrassom-microfocado": "/s/img/proc/hifu.jpg", "laser-de-tulio-1927": "/s/img/proc/laser-tulio.jpg",
@@ -374,6 +377,8 @@ def _curto(tt):
         if len(tt) > 65: tt = tt.replace(cut, "")
     return tt
 from _procs_julia import HUB_JULIA
+REVISAO = '2026-12-10'
+REVISAO_BR = '10/12/2026'
 for p in PROCS:
     p["title"] = _curto(p["title"])
     if p.get("medico") == "julia" and not p.get("secao_extra"): p["secao_extra"] = HUB_JULIA
@@ -382,13 +387,14 @@ for p in PROCS:
     WA = m['wa']
     url = f"/servicos/{p['slug']}/"
     meta = {"url": url, "nav": "procedimentos", "title": p["title"], "description": p["description"],
-            "parent": ["Procedimentos", "/procedimentos/"], "crumb": p["nome"], "faqItems": p["faq"],
+            "parent": ["Procedimentos", "/procedimentos/"], "crumb": p["nome"], "faqItems": p["faq"], "revisor": p.get("medico", "pedro"),
             "ld": [{"@type": "MedicalProcedure", "name": p["nome"], "url": "https://curaesante.com.br" + url,
                     "description": p["description"], "howPerformed": p["oque"], "followup": "Retorno combinado na consulta.",
-                    "procedureType": "https://schema.org/SurgicalProcedure" if (p["slug"] == "retirada-de-cisto-lipoma-e-pintas" or p["slug"].startswith("lobuloplastia")) else "https://schema.org/NoninvasiveProcedure"} if p.get("tipo") != "terapia" else {"@type": "MedicalTherapy", "name": p["nome"], "url": "https://curaesante.com.br" + url, "description": p["description"]}, {"@type": "Physician", "name": m["nome"], "identifier": m["crm"], "url": "https://curaesante.com.br" + m["perfil"], "worksFor": {"@type": "MedicalClinic", "name": "Curae Santé", "url": "https://curaesante.com.br/"}}]}
+                    "procedureType": "https://schema.org/SurgicalProcedure" if (p["slug"] == "retirada-de-cisto-lipoma-e-pintas" or p["slug"].startswith("lobuloplastia")) else "https://schema.org/NoninvasiveProcedure"} if p.get("tipo") != "terapia" else {"@type": "MedicalTherapy", "name": p["nome"], "url": "https://curaesante.com.br" + url, "description": p["description"]}, {"@type": "MedicalWebPage", "url": "https://curaesante.com.br" + url, "name": p["title"], "inLanguage": "pt-BR", "audience": {"@type": "MedicalAudience", "audienceType": "Patient"}, "about": {"@type": "MedicalCondition" if p.get("tipo") == "terapia" else "MedicalProcedure", "name": p["nome"]}, "lastReviewed": REVISAO, "reviewedBy": {"@id": "https://curaesante.com.br/#" + m["id"]}, "author": {"@id": "https://curaesante.com.br/#" + m["id"]}, "publisher": {"@id": "https://curaesante.com.br/#clinica"}}]}
     steps = ''.join(f'<div class="s"><h3>{t}</h3><p>{d}</p></div>' for t, d in p['como'])
     irmaos = ''.join(f'<a class="btn lined" style="padding:12px 20px;font-size:14px" href="/servicos/{o["slug"]}/">{o["nome"]}</a>' for o in PROCS if o.get('medico','pedro') == p.get('medico','pedro') and bool(o.get('estetico')) == bool(p.get('estetico')) and o is not p) + (f'<a class="btn lined" style="padding:12px 20px;font-size:14px" href="/metabolismo-feminino/">Metabolismo feminino</a>' if p.get('medico')=='julia' else f'<a class="btn lined" style="padding:12px 20px;font-size:14px" href="/servicos/pequenas-cirurgias/">Pequenas cirurgias</a><a class="btn lined" style="padding:12px 20px;font-size:14px" href="/blog/bigode-chines/">Guia: bigode chinês</a>')
-    refs_html = (f'<section class="pad-s"><div class="wrap narrow"><span class="kick" data-fade>Base científica</span><h2 data-split style="font-size:clamp(30px,3.6vw,44px)">O que dizem as diretrizes</h2>' + ''.join(f'<p data-fade>{x}</p>' for x in p['evid']) + '<details class="refs"><summary>Referências</summary><ol>' + ''.join(f'<li>{r}</li>' for r in p['refs']) + '</ol></details><p class="note">Revisado por Dr. Pedro Schmitz (CRM/SC 38229). Conteúdo informativo; não substitui a consulta.</p></div></section>\n\n') if p.get('refs') else ''
+    refs_html = (f'<section class="pad-s"><div class="wrap narrow"><span class="kick" data-fade>Base científica</span><h2 data-split style="font-size:clamp(30px,3.6vw,44px)">O que dizem as diretrizes</h2>' + ''.join(f'<p data-fade>{x}</p>' for x in p['evid']) + '<details class="refs"><summary>Referências</summary><ol>' + ''.join(f'<li>{r}</li>' for r in p['refs']) + '</ol></details><p class="note">{{REVNOTE}}</p></div></section>\n\n') if p.get('refs') else (f'<section class="pad-s"><div class="wrap narrow"><p class="note">{{REVNOTE}}</p></div></section>\n\n')
+    refs_html = refs_html.replace('{{REVNOTE}}', f"Revisado por {m['nome']} ({m['crm']}) em {REVISAO_BR}. Conteúdo informativo; não substitui a consulta.")
     rel = ''.join(f'{{{{POST:{r}}}}}' for r in p['rel'])
     rel_html = (f'''<section class="pad">
   <div class="wrap">
