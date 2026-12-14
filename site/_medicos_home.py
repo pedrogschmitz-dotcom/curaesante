@@ -53,7 +53,7 @@ for med, nome, crm, area, foto, rosto, bio, perfil, rotP in MED:
   <span class="mx-num"><i>{len(doen)} temas</i><i>{len(procs)} {E(rotP.split()[0].lower())}</i><i>{len(pp)} artigos</i></span>
   <span class="mx-go">Abrir o universo {"do Dr. Pedro" if med == "pedro" else "da Dra. Júlia"} <b>↓</b></span></span></button>''')
     COMECE = {'pedro': ['melasma', 'exame-de-pintas', 'acne', 'tratamento-da-calvicie', 'toxina-botulinica', 'queda-de-cabelo-e-vitaminas'],
-              'julia': ['canetas-para-emagrecer', 'colesterol-e-triglicerides-altos', 'vitamina-d', 'perimenopausa', 'lipedema', 'resistencia-a-insulina']}[med]
+              'julia': ['lipedema', 'menopausa-e-insonia', 'canetas-para-emagrecer', 'colesterol-e-triglicerides-altos', 'resistencia-a-insulina', 'vitamina-d']}[med]
     porslug = {i['url'].strip('/').split('/')[-1]: i for i in its}
     sug = [porslug[k] for k in COMECE if k in porslug]
     paineis.append(f'''<div class="mx-p mx-{med}" id="mx-{med}" role="region" aria-labelledby="mxc-{med}" hidden>
@@ -94,9 +94,12 @@ bloco = f'''<!--medicos:ini-->
 .mx-c[aria-expanded=true]{{box-shadow:0 0 0 3px var(--dour);transform:translateY(-6px)}} .mx-c[aria-expanded=true] .mx-f img{{transform:scale(1.9)}}
 .mx.ab .mx-c[aria-expanded=false]{{filter:grayscale(.7) brightness(.75)}}
 .mx-ps{{max-width:1180px;margin:0 auto;padding-inline:var(--mpad)}}
-.mx-p{{margin-top:22px;padding:clamp(20px,3vw,40px);border-radius:30px;background:#fff;border:1px solid var(--linha);animation:mxp .5s cubic-bezier(.2,.7,.2,1);scroll-margin-top:90px}}
+.mx-p{{margin-top:22px;padding:clamp(20px,3vw,40px);border-radius:30px;background:#fff;border:1px solid var(--linha);animation:mxo .5s cubic-bezier(.2,.7,.2,1);transform-origin:var(--ox,50%) 0;scroll-margin-top:90px}}
 .mx-p.mx-julia{{background:#3b2c20;color:var(--off);border-color:#3b2c20}}
 @keyframes mxp{{from{{opacity:0;transform:translateY(-14px)}}to{{opacity:1;transform:none}}}}
+@keyframes mxo{{from{{opacity:0;transform:scale(.9)}}to{{opacity:1;transform:none}}}}
+.mx-p.calmo .mx-t,.mx-p.calmo .mx-b{{animation:none}}
+@media (prefers-reduced-motion:reduce){{.mx-p,.mx-t,.mx-b{{animation:none!important}}}}
 .mx-ph{{position:relative;display:flex;gap:22px;align-items:center;padding-right:44px}} .mx-ph img{{width:110px!important;height:110px!important;flex:none;border-radius:50%!important;object-fit:cover;border:3px solid var(--dour)}}
 .mx-ph small{{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--dour)}} .mx-ph h3{{font-size:clamp(28px,3vw,42px);margin:4px 0 6px}} .mx-julia .mx-ph h3{{color:var(--off)}}
 .mx-ph p{{margin:0 0 14px;max-width:62ch;opacity:.85}} .mx-bt{{display:flex;flex-wrap:wrap;gap:14px;align-items:center}} .mx-lk{{font-weight:700;color:inherit}}
@@ -136,14 +139,14 @@ function vis(p){{const tp=p.querySelector('.mx-tp:not([hidden])'),q=nm(p.querySe
  if(q.length)p.querySelectorAll('.mx-tabs button').forEach(b=>{{const t=p.querySelector('.mx-tp[data-t='+b.dataset.t+']');const k=[...t.querySelectorAll('.mx-g>a')].filter(c=>q.every(w=>c.dataset.k.includes(w))).length;b.querySelector('i').textContent=k;}});}}
 function abre(c){{const p=document.getElementById(c.getAttribute('aria-controls')),ja=c.getAttribute('aria-expanded')==='true';
  S.querySelectorAll('.mx-c').forEach(x=>{{x.setAttribute('aria-expanded','false');document.getElementById(x.getAttribute('aria-controls')).hidden=true;}});S.classList.remove('ab');
- if(ja)return;c.setAttribute('aria-expanded','true');p.hidden=false;S.classList.add('ab');vis(p);
+ if(ja)return;c.setAttribute('aria-expanded','true');p.classList.remove('calmo');p.hidden=false;const rc=c.getBoundingClientRect(),rp=p.getBoundingClientRect();p.style.setProperty('--ox',Math.round((rc.left+rc.width/2-rp.left)/rp.width*100)+'%');S.classList.add('ab');vis(p);
  setTimeout(()=>{{const y=p.getBoundingClientRect().top+scrollY-90;window.__lenis?window.__lenis.scrollTo(y):scrollTo({{top:y,behavior:'smooth'}});}},80);}}
 S.querySelectorAll('.mx-c').forEach(c=>c.addEventListener('click',()=>abre(c)));
 S.querySelectorAll('.mx-p').forEach(p=>{{
  p.querySelector('.mx-x').addEventListener('click',()=>abre(document.querySelector('[aria-controls='+p.id+']')));
  p.querySelectorAll('.mx-tabs button').forEach(b=>b.addEventListener('click',()=>{{p.querySelectorAll('.mx-tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));p.querySelectorAll('.mx-tp').forEach(t=>t.hidden=t.dataset.t!==b.dataset.t);p.dataset.tudo='';vis(p);}}));
- p.querySelectorAll('.mx-ch button').forEach(b=>b.addEventListener('click',()=>{{p.querySelectorAll('.mx-ch button').forEach(x=>x.setAttribute('aria-pressed',x===b));vis(p);}}));
- p.querySelector('.mx-q input').addEventListener('input',()=>vis(p));
+ p.querySelectorAll('.mx-ch button').forEach(b=>b.addEventListener('click',()=>{{p.classList.add('calmo');p.querySelectorAll('.mx-ch button').forEach(x=>x.setAttribute('aria-pressed',x===b));vis(p);}}));
+ p.querySelector('.mx-q input').addEventListener('input',()=>{{p.classList.add('calmo');vis(p);}});
  p.querySelector('.mx-mais').addEventListener('click',()=>{{p.dataset.tudo='1';vis(p);}});
  p.querySelector('.mx-s').addEventListener('click',()=>{{p.querySelector('.mx-tabs button').click();p.querySelector('.mx-q input').value='';p.dataset.tudo='1';
   p.querySelectorAll('.mx-ch button')[0]&&p.querySelectorAll('.mx-ch button')[0].click();vis(p);const cs=[...p.querySelectorAll('.mx-tp[data-t=d] .mx-g>a')];const c=cs[Math.floor(Math.random()*cs.length)];

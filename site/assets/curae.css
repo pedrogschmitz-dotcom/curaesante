@@ -254,12 +254,17 @@ footer .med{font-size:13.5px;line-height:1.55;opacity:.8;margin-top:14px}
 /* whatsapp flutuante */
 .wa{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .3s}
 .wa:hover{transform:scale(1.07)}
+.wa{transition:transform .45s cubic-bezier(.34,1.7,.5,1)}.wa:active{transform:scale(1.12,.86);transition-duration:.09s}
+@media (prefers-reduced-motion:reduce){.wa,.wa:active{transition:none;transform:none}}
 .wa svg{width:30px;height:30px}
 
 /* preloader e granulado */
-#pre{position:fixed;inset:0;z-index:100;background:var(--escuro);display:grid;place-items:center}
-#pre img{width:150px;opacity:0}
-#pre .bar{position:absolute;left:50%;bottom:22%;width:140px;height:1px;margin-left:-70px;background:var(--dour);transform:scaleX(0);transform-origin:left}
+#pre{--r:0px;position:fixed;inset:0;z-index:100;background:var(--escuro);-webkit-mask:radial-gradient(circle at 50% 46%,transparent var(--r),#000 calc(var(--r) + 1px));mask:radial-gradient(circle at 50% 46%,transparent var(--r),#000 calc(var(--r) + 1px))}
+#pre .lz-ph,#pre .lz-ring{position:absolute;left:50%;top:46%;width:var(--lz);height:var(--lz);margin:calc(var(--lz)/-2) 0 0 calc(var(--lz)/-2)}
+#pre{--lz:min(52vmin,340px)}
+#pre .lz-ph{border-radius:50%;overflow:hidden;clip-path:circle(0% at 50% 50%)}#pre .lz-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.35)}
+#pre .lz-ring{overflow:visible}#pre .lz-ring circle{fill:none;stroke:var(--dour);stroke-width:1.6;stroke-dasharray:100;stroke-dashoffset:100;transform:rotate(-90deg);transform-origin:50% 50%}
+#pre .lz-lg{position:absolute;left:50%;top:calc(46% + var(--lz)/2 + 34px);width:min(56vw,260px);transform:translateX(-50%);opacity:0}
 .grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1.2s steps(6) infinite}
 @keyframes gr{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,2%)}80%{transform:translate(4%,6%)}100%{transform:translate(0,0)}}
 

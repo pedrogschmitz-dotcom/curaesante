@@ -175,11 +175,17 @@
   let t0 = .1;
   let seen = false; try { seen = sessionStorage.getItem('cs_pre') === '1'; sessionStorage.setItem('cs_pre', '1'); } catch (e) {}
   if (pre && !seen) {
-    tl.to('#pre img', { opacity: 1, duration: .6 }, .1)
-      .to('#pre .bar', { scaleX: 1, duration: .9, ease: 'power2.inOut' }, .1)
-      .to('#pre', { yPercent: -100, duration: .9, ease: 'power4.inOut' }, 1.1)
+    // abertura "lente": anel dourado se desenha, mostra o consultório e se abre na página
+    const R = Math.hypot(innerWidth, innerHeight);
+    tl.to('#pre .lz-ring circle', { strokeDashoffset: 0, duration: .8, ease: 'power2.inOut' }, .05)
+      .to('#pre .lz-ph', { clipPath: 'circle(50% at 50% 50%)', duration: .6, ease: 'power3.out' }, .4)
+      .to('#pre .lz-ph img', { scale: 1.08, duration: 1.6, ease: 'power1.out' }, .4)
+      .to('#pre .lz-lg', { opacity: 1, duration: .5, ease: 'power2.out' }, .55)
+      .to('#pre .lz-lg', { opacity: 0, duration: .25 }, 1.15)
+      .to('#pre', { '--r': R + 'px', duration: .95, ease: 'power3.inOut' }, 1.2)
+      .to('#pre .lz-ph, #pre .lz-ring', { scale: 4, opacity: 0, duration: .95, ease: 'power3.inOut' }, 1.2)
       .add(() => pre.remove());
-    t0 = 1.35;
+    t0 = 1.45;
   } else if (pre) pre.remove();
   if (h1) {
     const big = h1.closest('.hero, .prof-hero');

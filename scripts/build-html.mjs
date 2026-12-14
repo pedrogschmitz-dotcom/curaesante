@@ -129,7 +129,7 @@ ${preload ? `<link rel="preload" as="image" href="${toWebp(preload)}" fetchprior
 <script>window.CURAE_CFG=${JSON.stringify({ ga4: CFG.ga4 || '', metaPixel: CFG.metaPixel || '' })}</script>
 </head>
 <body${light ? ' class="light-top"' : ''}>
-${pre ? '<div id="pre" aria-hidden="true"><img src="/s/img/logo-claro.png" alt=""><div class="bar"></div></div>' : ''}
+${pre ? '<div id="pre" aria-hidden="true"><div class="lz-ph"><img src="/s/img/consultorio.jpg" alt=""></div><svg class="lz-ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" pathLength="100"/></svg><img class="lz-lg" src="/s/img/logo-claro.png" alt=""></div>' : ''}
 <header id="brand"><div class="wrap">
   <a class="logo" href="/" aria-label="Curae Santé, página inicial"><img src="/s/img/logo-claro.png" alt="Curae Santé" width="180" height="44"></a>
   <nav aria-label="Principal">${navHtml}${cta ? `<a class="btn gold" href="${WA_PADRAO}" target="_blank" rel="noopener">Agendar</a>` : ''}</nav>
