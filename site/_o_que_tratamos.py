@@ -22,6 +22,30 @@ GRUPOS = [
 SIN = {'lipedema': 'pernas grossas gordura nas pernas dor nas pernas roxos', 'toxina-botulinica': 'botox rugas', 'canetas-para-emagrecer': 'canetinha ozempic mounjaro tirzepatida semaglutida glp-1',
        'tratamento-da-calvicie': 'careca entradas', 'acrocordons': 'verruguinha pescoço', 'escabiose': 'sarna coceira', 'hiperidrose': 'suor excessivo', 'melasma': 'mancha escura rosto',
        'gordura-no-figado': 'esteatose', 'unha-encravada': 'unha inflamada', 'lobuloplastia-lobulo-rasgado': 'orelha rasgada brinco', 'micoses-de-pele': 'pano branco', 'urticaria': 'alergia vergões'}
+# fotos dos cartões trocadas à mão (14/12: tirar repetidas e as que não combinam com o tema)
+IMG = {k: '/s/img/' + v for k, v in {
+ 'acido-urico-alto': 'blog/dieta-restritiva-emagrecimento.jpg', 'acompanhamento-para-triatletas': 'blog/resistencia-a-insulina-sintomas-exames.jpg',
+ 'resistencia-a-insulina': 'blog/medicamentos-emagrecimento-quando-indicar.jpg', 'acrocordons': 'proc/cisto.jpg', 'retirada-de-cisto-lipoma-e-pintas': 'bandeja.jpg',
+ 'lipoma': 'proc/cirurgias.jpg', 'lobuloplastia-alargador': 'pedro-mesa.jpg', 'lobuloplastia-lobulo-rasgado': 'pedro-sorriso.jpg',
+ 'alopecia-areata': 'blog/alopecia-areata-sinais.jpg', 'caspa-e-dermatite-seborreica': 'blog/couro-cabeludo-coceira-descamacao.jpg',
+ 'doencas-de-pele': 'pedro-curae.jpg', 'exame-de-pintas': 'pedro-wood-luz2.jpg', 'melanoma': 'blog/mancha-na-pele-quando-avaliar.jpg',
+ 'molusco-contagioso': 'pedro-wood-luz.jpg', 'verruga-em-crianca': 'pedro-wood.jpg', 'pintas-em-crianca': 'blog/protetor-solar-com-cor.jpg',
+ 'escabiose': 'proc/dermatite.jpg', 'urticaria': 'blog/pele-sensivel-erros-comuns.jpg', 'queloide': 'pedro-creme.jpg', 'verrugas': 'pedro-estudo.jpg',
+ 'tricologia': 'blog/tricologista-e-medico.jpg', 'queda-de-cabelo-e-vitaminas': 'blog/exames-para-queda-de-cabelo.jpg',
+ 'queda-de-cabelo-pos-parto': 'blog/queda-cabelo-feminina-causas.jpg', 'queda-de-cabelo-apos-emagrecer-com-remedio': 'blog/queda-cabelo-apos-emagrecimento.jpg',
+ 'emagrecer-depois-dos-40': 'blog/metabolismo-depois-dos-40-investigacao-clinica.jpg', 'obesidade': 'blog/obesidade-falta-forca-vontade.jpg',
+ 'emagrecer-no-pos-parto': 'blog/saude-hormonal-feminina-e-peso.jpg', 'perimenopausa': 'blog/menopausa-ganho-peso-abdominal.jpg',
+ 'menopausa-e-insonia': 'blog/sono-e-emagrecimento.jpg', 'libido-baixa-na-mulher': 'blog/cortisol-alto-engorda.jpg', 'programa-de-emagrecimento': 'proc/emagrecimento.jpg',
+ 'musculacao-e-hipertrofia': 'blog/massa-muscular-emagrecimento.jpg', 'perda-de-massa-muscular': 'blog/plateau-no-emagrecimento-feminino-o-que-fazer.jpg',
+ 'perder-gordura-e-ganhar-musculo': 'blog/atividade-fisica-emagrecimento.jpg', 'deficit-de-energia-no-esporte': 'blog/manutencao-pos-tirzepatida-como-evitar-reganho.jpg',
+ 'suplementos-esportivos': 'blog/skin-cycling-funciona.jpg', 'manchas-de-sol': 'blog/envelhecimento-pele-prevencao.jpg', 'manchas-na-pele': 'blog/melasma-o-que-piora-e-como-cuidar.jpg',
+ 'psoriase': 'blog/isotretinoina-oral-indicacoes-riscos-exames.jpg', 'vitiligo': 'blog/rotina-skincare-basica.jpg', 'xantelasma': 'queratose.jpg',
+ 'harmonizacao-facial': 'blog/botox-harmonizacao-facial-o-que-faz-de-verdade.jpg', 'preenchimento-acido-hialuronico': 'seringas-pedro.jpg',
+ 'preenchimento-de-queixo': 'blog/queixo-retraido-como-resolver.jpg', 'contorno-de-mandibula': 'guias/contorno-mandibula-capa.jpg', 'toxina-botulinica': 'proc/toxina.jpg',
+ 'cicatriz-de-acne': 'blog/cicatrizes-acne-tratamentos.jpg', 'pele-oleosa': 'blog/poros-dilatados-o-que-funciona.jpg', 'micoses-de-pele': 'blog/cuidados-pele-verao.jpg',
+ 'peelings-quimicos': 'blog/retinol-como-usar.jpg', 'unha-fraca-e-quebradica': 'proc/maos.jpg', 'mancha-na-unha': 'proc/maos.jpg', 'psoriase-de-unha': 'proc/maos.jpg',
+ 'saude-das-unhas': 'proc/pes.jpg', 'micose-de-unha': 'proc/pes.jpg',
+}.items()}
 def norm(s): return ''.join(c for c in unicodedata.normalize('NFD', s.lower()) if unicodedata.category(c) != 'Mn')
 itens = []
 for f in sorted(glob.glob(f'{D}/pages/proc-*.html')):
@@ -29,7 +53,7 @@ for f in sorted(glob.glob(f'{D}/pages/proc-*.html')):
     slug = m['url'].strip('/').split('/')[-1]; med = m.get('revisor', 'pedro')
     g = next(G for G in GRUPOS if G[2] == med and re.search(G[3], slug))
     sub = next((n for n, rx in g[5] if re.search(rx, slug)), '')
-    im = re.search(r'<img[^>]*?src="(/s/img/[^"]+)"', raw); im = im.group(1) if im else g[4]
+    im = re.search(r'<img[^>]*?src="(/s/img/[^"]+)"', raw); im = IMG.get(slug) or (im.group(1) if im else g[4])
     desc = re.sub(r'\s*(Curae Santé,?\s*)?(Kobrasol,?\s*)?São José/SC\.?$', '', m.get('description', '')).strip()
     nome = m.get('crumb') or m['title'].split(':')[0]
     itens.append(dict(url=m['url'], nome=nome, desc=desc, med=med, g=g[0], sub=sub, img=im, k=norm(' '.join([nome, desc, SIN.get(slug, ''), slug.replace('-', ' ')]))))

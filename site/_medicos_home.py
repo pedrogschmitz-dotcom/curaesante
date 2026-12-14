@@ -52,13 +52,16 @@ for med, nome, crm, area, foto, rosto, bio, perfil, rotP in MED:
   <span class="mx-tx"><small>{crm}</small><span class="mx-n">{E(nome)}</span><em>{E(area)}</em>
   <span class="mx-num"><i>{len(doen)} temas</i><i>{len(procs)} {E(rotP.split()[0].lower())}</i><i>{len(pp)} artigos</i></span>
   <span class="mx-go">Abrir o universo {"do Dr. Pedro" if med == "pedro" else "da Dra. Júlia"} <b>↓</b></span></span></button>''')
-    sug = random.Random(med).sample(doen, min(6, len(doen)))
+    COMECE = {'pedro': ['melasma', 'exame-de-pintas', 'acne', 'tratamento-da-calvicie', 'toxina-botulinica', 'queda-de-cabelo-e-vitaminas'],
+              'julia': ['canetas-para-emagrecer', 'colesterol-e-triglicerides-altos', 'vitamina-d', 'perimenopausa', 'lipedema', 'resistencia-a-insulina']}[med]
+    porslug = {i['url'].strip('/').split('/')[-1]: i for i in its}
+    sug = [porslug[k] for k in COMECE if k in porslug]
     paineis.append(f'''<div class="mx-p mx-{med}" id="mx-{med}" role="region" aria-labelledby="mxc-{med}" hidden>
  <div class="mx-ph"><img src="{foto}" alt="" loading="lazy" style="object-position:{rosto}"><div><small>{crm}</small><h3>{E(nome)}</h3><p>{E(bio)}</p>
   <div class="mx-bt"><a class="mh-btn lt-solid" href="{{{{WA:Olá! Gostaria de agendar uma consulta com {"o Dr. Pedro" if med == "pedro" else "a Dra. Júlia"}.}}}}" target="_blank" rel="noopener">{{{{ICO_WA}}}} Agendar com {"o Dr. Pedro" if med == "pedro" else "a Dra. Júlia"}</a><a class="mx-lk" href="{perfil}">Perfil completo →</a></div></div>
   <button type="button" class="mx-x" aria-label="Fechar">✕</button></div>
  <div class="mx-q"><input type="search" placeholder="Busque nos temas e artigos {"do Dr. Pedro: mancha, queda, rugas…" if med == "pedro" else "da Dra. Júlia: lipedema, menopausa, cansaço…"}" aria-label="Buscar" autocomplete="off"><button type="button" class="mx-s">🎲 Me surpreenda</button></div>
- <p class="mx-sg">Mais procurados: {" ".join(f'<a href="{i["url"]}">{E(i["nome"])}</a>' for i in sug)}</p>
+ <p class="mx-sg">Comece por aqui: {" ".join(f'<a href="{i["url"]}">{E(i["nome"])}</a>' for i in sug)}</p>
  <div class="mx-tabs" role="tablist"><button role="tab" aria-selected="true" data-t="d">Doenças e queixas <i>{len(doen)}</i></button><button role="tab" aria-selected="false" data-t="p">{E(rotP)} <i>{len(procs)}</i></button><button role="tab" aria-selected="false" data-t="b">Blog <i>{len(pp)}</i></button></div>
  <div class="mx-tp" data-t="d">{chips}<div class="mx-g">{"".join(tcard(i) for i in doen)}</div></div>
  <div class="mx-tp" data-t="p" hidden><div class="mx-g">{"".join(tcard(i) for i in procs)}</div></div>
