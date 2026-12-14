@@ -37,7 +37,7 @@ def card(i):
     d = i['desc'][:96] + ('…' if len(i['desc']) > 96 else '')
     return f'<a class="ot-t" href="{i["url"]}" data-k="{E(i["k"])}" data-s="{E(i["sub"])}"><img src="{i["img"]}" alt="" loading="lazy"><div><b>{E(i["nome"])}</b><span>{E(d)}</span></div></a>'
 linhas = []
-for med, rot in [('pedro', 'Com o Dr. Pedro Schmitz · pele, cabelo e estética'), ('julia', 'Com a Dra. Júlia Schmitz · emagrecimento, mulher e esporte')]:
+for med, nomeM, rot, foto in [('pedro', 'Dr. Pedro Schmitz', 'Pele, cabelo e estética', '/s/img/dr-pedro.jpg'), ('julia', 'Dra. Júlia Schmitz', 'Emagrecimento, saúde da mulher e esporte', '/s/img/dra-julia.jpg')]:
     areas, paineis = [], []
     for k, nome, md, _, img, subs in GRUPOS:
         if md != med: continue
@@ -47,7 +47,7 @@ for med, rot in [('pedro', 'Com o Dr. Pedro Schmitz · pele, cabelo e estética'
         usados = [n for n, _ in subs if any(i['sub'] == n for i in its)]
         chips = ('<div class="ot-sub" role="group" aria-label="Escolha um grupo"><button type="button" aria-pressed="true" data-s="">Todos</button>' + ''.join(f'<button type="button" aria-pressed="false" data-s="{E(n)}">{E(n)}</button>' for n in usados) + '</div>') if len(usados) > 1 else ''
         paineis.append(f'<div class="ot-p" id="p-{k}" hidden><div class="ot-ph"><h2>{nome}</h2><button type="button" class="ot-x" aria-label="Fechar">Fechar ✕</button></div>{chips}<div class="ot-grid">{"".join(card(i) for i in its)}</div></div>')
-    linhas.append(f'<section class="pad-s ot-l"><div class="wrap"><span class="kick" data-fade>{rot}</span></div><div class="ot-rail">{"".join(areas)}</div><div class="wrap">{"".join(paineis)}</div></section>')
+    linhas.append(f'<section class="ot-l ot-{med}" id="{med}"><div class="wrap ot-hd"><img src="{foto}" alt="{nomeM}"><div><span class="kick">{nomeM}</span><h2>{rot}</h2></div></div><div class="ot-rail">{"".join(areas)}</div><div class="wrap">{"".join(paineis)}</div></section>')
 meta = {"url": "/o-que-tratamos/", "nav": "servicos", "title": "O que tratamos: encontre o seu tema | Curae Santé", "description": f"Escolha a área ou busque entre {len(itens)} temas de pele, cabelo, estética, emagrecimento, saúde da mulher e esporte na Curae Santé, em São José/SC.", "crumb": "O que tratamos"}
 todos = ''.join(card(i) for i in sorted(itens, key=lambda i: norm(i['nome'])))
 body = f'''<!--meta {json.dumps(meta, ensure_ascii=False)} -->
@@ -63,7 +63,9 @@ body = f'''<!--meta {json.dumps(meta, ensure_ascii=False)} -->
 <style>
 .ot-busca input{{width:100%;max-width:720px;font:inherit;font-size:19px;padding:18px 24px;border-radius:99px;border:1px solid var(--linha);background:#fff;color:var(--marrom);margin:22px 0 6px}}
 .ot-busca input:focus{{outline:2px solid var(--dour);outline-offset:2px}}
-.ot-l{{padding-bottom:10px}}
+.ot-l{{padding:clamp(48px,7vw,90px) 0 clamp(36px,5vw,60px);scroll-margin-top:70px}} .ot-julia{{background:#3b2c20;color:var(--off)}} .ot-pedro{{background:var(--creme,#efe6d8)}}
+.ot-hd{{display:flex;align-items:center;gap:20px;margin-bottom:22px}} .ot-hd img{{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:3px solid var(--dour)}}
+.ot-hd .kick{{margin:0}} .ot-hd h2{{font-size:clamp(30px,3.6vw,48px);margin:6px 0 0}} .ot-julia .ot-hd h2{{color:var(--off)}} .ot-julia .ot-p{{color:var(--marrom)}}
 .ot-rail{{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 56px)/5);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 24px 14px;scrollbar-width:none;max-width:1180px;margin:0 auto}}
 .ot-rail::-webkit-scrollbar{{display:none}}
 .ot-a{{position:relative;aspect-ratio:3/5;border:0;padding:0;border-radius:26px;overflow:hidden;cursor:pointer;scroll-snap-align:start;background:var(--escuro);text-align:left;font:inherit;isolation:isolate;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}}
