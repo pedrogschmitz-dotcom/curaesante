@@ -1,6 +1,6 @@
 /* Tipografia Curae Santé (25/11/2026): Gloock (títulos) + Hanken Grotesk (corpo). Gloock tem só Regular, sem itálico. */
 /* Curae Santé · site estático (padrão Sono em Dia) */
-:root{--off:#F9F6F2;--creme:#EAE4DA;--rosa:#BC9FA5;--dour:#BCA78E;--marrom:#5D4424;--escuro:#2A1F14;--fundo:#1E1610;--sub:#8A7461;--linha:rgba(93,68,36,.16);--r:24px}
+:root{--off:#F9F6F2;--creme:#EAE4DA;--rosa:#BC9FA5;--dour:#BCA78E;--marrom:#5D4424;--escuro:#2A1F14;--fundo:#1E1610;--sub:#776250;--linha:rgba(93,68,36,.16);--r:24px}
 *{margin:0;padding:0;box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{overflow-x:clip}
@@ -608,3 +608,4 @@ main img:not([src*="logo"]):not(.hero .bg img),main video,.art figure img{border
  .mh-area{height:440px}
  .mh-head{flex-wrap:wrap}
 }
+@media (max-width:700px){.g2>*{min-width:0}.chk li{display:block;position:relative;padding-left:54px}.chk li:before{position:absolute;left:18px;top:16px}.g3[style*="1fr 1fr"]{grid-template-columns:1fr!important}}

@@ -60,7 +60,7 @@ for med, nome, crm, area, foto, rosto, bio, perfil, rotP in MED:
  <div class="mx-ph"><img src="{foto}" alt="" loading="lazy" style="object-position:{rosto}"><div><small>{crm}</small><h3>{E(nome)}</h3><p>{E(bio)}</p>
   <div class="mx-bt"><a class="mh-btn lt-solid" href="{{{{WA:Olá! Gostaria de agendar uma consulta com {"o Dr. Pedro" if med == "pedro" else "a Dra. Júlia"}.}}}}" target="_blank" rel="noopener">{{{{ICO_WA}}}} Agendar com {"o Dr. Pedro" if med == "pedro" else "a Dra. Júlia"}</a><a class="mx-lk" href="{perfil}">Perfil completo →</a></div></div>
   <button type="button" class="mx-x" aria-label="Fechar">✕</button></div>
- <div class="mx-q"><input type="search" placeholder="Busque nos temas e artigos {"do Dr. Pedro: mancha, queda, rugas…" if med == "pedro" else "da Dra. Júlia: lipedema, menopausa, cansaço…"}" aria-label="Buscar" autocomplete="off"><button type="button" class="mx-s">🎲 Me surpreenda</button></div>
+ <div class="mx-q"><input type="search" placeholder="{"Buscar: ex. mancha" if med == "pedro" else "Buscar: ex. lipedema"}" aria-label="Buscar" autocomplete="off"><button type="button" class="mx-s">🎲 Me surpreenda</button></div>
  <p class="mx-sg">Comece por aqui: {" ".join(f'<a href="{i["url"]}">{E(i["nome"])}</a>' for i in sug)}</p>
  <div class="mx-tabs" role="tablist"><button role="tab" aria-selected="true" data-t="d">Doenças e queixas <i>{len(doen)}</i></button><button role="tab" aria-selected="false" data-t="p">{E(rotP)} <i>{len(procs)}</i></button><button role="tab" aria-selected="false" data-t="b">Blog <i>{len(pp)}</i></button></div>
  <div class="mx-tp" data-t="d">{chips}<div class="mx-g">{"".join(tcard(i) for i in doen)}</div></div>
@@ -72,7 +72,7 @@ for med, nome, crm, area, foto, rosto, bio, perfil, rotP in MED:
 
 bloco = f'''<!--medicos:ini-->
 <section class="mx" id="equipe" aria-label="Conheça quem cuida de você">
- <div class="mh-wrap mx-hd"><span class="mh-kick">Equipe médica</span><h2>Conheça quem cuida de você</h2><p>Passe o mouse no nome e clique para ver tudo o que cada um trata, os procedimentos e os artigos do blog.</p></div>
+ <div class="mh-wrap mx-hd"><span class="mh-kick">Equipe médica</span><h2>Conheça quem cuida de você</h2><p>Toque no nome para ver tudo o que cada um trata, os procedimentos e os artigos do blog.</p></div>
  <div class="mx-cs">{"".join(cartoes)}</div>
  <div class="mx-ps">{"".join(paineis)}</div>
 </section>
