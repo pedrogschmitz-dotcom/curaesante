@@ -41,7 +41,7 @@
     items.forEach((it, i) => {
       const sl = document.createElement('div'); sl.className = 'carr-sl';
       if (isSteps) {
-        const h = it.querySelector('h3'); const src = stepImg(h ? h.textContent : '', used);
+        const h = it.querySelector('h3'); const src = it.dataset.img || stepImg(h ? h.textContent : '', used);
         const fig = document.createElement('div'); fig.className = 'carr-img';
         fig.innerHTML = '<img loading="lazy" alt="" src="' + I(src) + '">';
         const n = document.createElement('span'); n.className = 'carr-n'; n.textContent = 'Etapa ' + pad(i + 1);
