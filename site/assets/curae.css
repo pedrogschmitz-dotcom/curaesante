@@ -642,3 +642,5 @@ footer{background:var(--escuro)}
 .mh-posts .post .tx{padding-top:38px}
 .mh-posts .post h3{font-size:22px;line-height:1.14;min-height:4.56em}
 .mh form.mh-busca>label{color:var(--sub)!important}
+/* Links em fundo claro: marrom, para leitura (27/12/2026) */
+section:not(.dk):not(.phead) .wrap a[style*="--dour"]{color:var(--marrom)!important}
