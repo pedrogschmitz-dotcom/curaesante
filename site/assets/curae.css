@@ -245,7 +245,7 @@ footer .top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px}
 @media(max-width:900px){footer .top{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){footer .top{grid-template-columns:1fr}}
 footer img{height:54px;width:auto;margin-bottom:18px}
-footer h4{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--dour);margin-bottom:14px}
+footer h4,footer .fh{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--dour);margin-bottom:14px}
 footer a{text-decoration:none;opacity:.85}footer a:hover{opacity:1}
 footer ul{list-style:none;display:grid;gap:8px}
 footer .bot{border-top:1px solid rgba(234,228,218,.12);margin-top:50px;padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;opacity:.7}
@@ -631,3 +631,14 @@ footer{background:var(--escuro)}
 .mh #local{background:linear-gradient(var(--sobe)) bottom/100% var(--faixa) no-repeat;padding-bottom:calc(var(--faixa) + 40px)}
 .mh #procs+.mh-top0,.mh #espaco+.mh-sec{padding-top:20px}
 .mh #como{padding-top:clamp(44px,6vw,80px)}
+/* Leitura (27/12/2026): dourado claro só em fundo escuro; em fundo claro, marrom. Artigos com resumo na mesma linha e etiqueta fora do desenho. */
+.kick,label[for=mhq],.mh-busca label{color:var(--sub)}
+.dk .kick,#pil .kick,.ctabox .kick,.phead .kick,.hero .kick,.prof-hero .kick{color:var(--dour)}
+.phead .crumbs,.phead .crumbs a{color:#CDBBA4}
+.btn.gold,#brand .btn{color:var(--escuro)}
+.mh-posts .post .cover{overflow:visible;padding-bottom:0}
+.mh-posts .post .cover img{border-radius:23px 23px 0 0!important}
+.mh-posts .post .cover .tg{transform:translateY(68%);background:var(--escuro);color:var(--off)}
+.mh-posts .post .tx{padding-top:38px}
+.mh-posts .post h3{font-size:22px;line-height:1.14;min-height:4.56em}
+.mh form.mh-busca>label{color:var(--sub)!important}
