@@ -614,3 +614,20 @@ main img:not([src*="logo"]):not(.hero .bg img),main video,.art figure img{border
  .mh-head{flex-wrap:wrap}
 }
 @media (max-width:700px){.g2>*{min-width:0}.chk li{display:block;position:relative;padding-left:54px}.chk li:before{position:absolute;left:18px;top:16px}.g3[style*="1fr 1fr"]{grid-template-columns:1fr!important}}
+
+/* Tons sólidos (Pedro, 27/12/2026): marrom e bege lisos, sem quadriculado, cetim nem grão; de uma seção para a outra o tom passa aos poucos. */
+:root{--faixa:clamp(150px,22vw,300px);--sobe:#F9F6F2 0,#F1ECE4 12%,#E0D5C5 27%,#C6B198 43%,#9C8062 58%,#6B4F33 73%,#443120 87%,#2A1F14 100%;--desce:#2A1F14 0,#443120 13%,#6B4F33 27%,#9C8062 42%,#C6B198 57%,#E0D5C5 73%,#F1ECE4 88%,#F9F6F2 100%}
+html{background:#2A1F14}
+body,.card,.cr .card{background-color:var(--off);background-image:none}
+.cr{background:var(--creme)}
+.dk,#pil,.ctabox,.phead{background:var(--escuro)}
+.grain{display:none}
+footer{background:var(--escuro)}
+.mh #equipe,.mh #procs,.mh #espaco,.mh #local{position:relative}
+.mh #equipe{background:linear-gradient(var(--desce)) top/100% var(--faixa) no-repeat,var(--off);padding-top:calc(var(--faixa) + 40px)}
+.mh #procs,.mh #espaco{background:linear-gradient(var(--sobe)) top/100% var(--faixa) no-repeat,linear-gradient(var(--desce)) bottom/100% var(--faixa) no-repeat,var(--escuro);padding-block:calc(var(--faixa) + 10px)}
+.mh .mh-cr{background:var(--off)}
+.mh .mh-cr .post{background:var(--creme)}
+.mh #local{background:linear-gradient(var(--sobe)) bottom/100% var(--faixa) no-repeat;padding-bottom:calc(var(--faixa) + 40px)}
+.mh #procs+.mh-top0,.mh #espaco+.mh-sec{padding-top:20px}
+.mh #como{padding-top:clamp(44px,6vw,80px)}
