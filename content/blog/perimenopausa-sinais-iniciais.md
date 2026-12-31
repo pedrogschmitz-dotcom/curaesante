@@ -1,5 +1,6 @@
 ---
 title: "Perimenopausa: sinais iniciais que podem passar despercebidos"
+titulo_seo: "Perimenopausa: quais são os sinais iniciais? | Curae Santé"
 slug: "perimenopausa-sinais-iniciais"
 autor: "Dra. Júlia Longo Rodrigues Schmitz"
 data: "2026-09-05T12:00:00.000Z"

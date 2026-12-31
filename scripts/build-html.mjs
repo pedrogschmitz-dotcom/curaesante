@@ -14,12 +14,12 @@ const waLink = (msg) => `${WA}?text=${encodeURIComponent(msg)}`;
 const WA_PADRAO = waLink('Olá! Vim pelo site da Curae Santé e quero agendar uma consulta.');
 const VER = Date.now().toString(36);
 const CFG = JSON.parse(readFileSync(path.join(ROOT, 'site/config.json'), 'utf8'));
-// título para o Google: até ~62 caracteres com a marca; se não couber, só o título
+// título para o Google: até 60 caracteres com a marca; se não couber, só o título (ou titulo_seo no .md do post)
 const seoTitle = (t, suf = ' | Curae Santé') => {
-  if ((t + suf).length <= 62) return t + suf;
-  if (t.length <= 62) return t;
+  if ((t + suf).length <= 60) return t + suf;
+  if (t.length <= 60) return t;
   const head = t.split(/:| — | - /)[0].trim();
-  return (head + suf).length <= 62 ? head + suf : head.slice(0, 60);
+  return (head + suf).length <= 60 ? head + suf : head.slice(0, 60);
 };
 // imagens: usar WebP nas páginas (o JPG fica para a prévia de link)
 const toWebp = (html) => html.replace(/(\/s\/img\/[^"')\s]+)\.jpg/g, '$1.webp');
@@ -95,6 +95,9 @@ const MEDICOS_LD = [
   { '@type': 'Physician', '@id': `${SITE}/#dr-pedro`, name: 'Dr. Pedro Schmitz', jobTitle: 'Médico', identifier: 'CRM/SC 38229', hasCredential: { '@type': 'EducationalOccupationalCredential', credentialCategory: 'Registro profissional de médico', identifier: 'CRM/SC 38229', recognizedBy: { '@type': 'Organization', name: 'Conselho Regional de Medicina do Estado de Santa Catarina (CREMESC)', url: 'https://portal.cfm.org.br/busca-medicos' } }, url: `${SITE}/equipe/dr-pedro-schmitz/`, image: `${SITE}/s/img/dr-pedro.jpg`, knowsAbout: ['Doenças de pele', 'Cabelo e couro cabeludo', 'Unhas', 'Harmonização facial', 'Pequenas cirurgias de pele'], worksFor: { '@id': `${SITE}/#clinica` }, sameAs: ['https://www.instagram.com/drpedroschmitz/', 'https://www.google.com/maps?cid=11689799541746364552'] },
   { '@type': 'Physician', '@id': `${SITE}/#dra-julia`, name: 'Dra. Júlia Longo Rodrigues Schmitz', alternateName: ['Dra. Júlia Schmitz', 'Dra. Júlia Longo'], jobTitle: 'Médica', identifier: 'CRM/SC 34242', hasCredential: { '@type': 'EducationalOccupationalCredential', credentialCategory: 'Registro profissional de médico', identifier: 'CRM/SC 34242', recognizedBy: { '@type': 'Organization', name: 'Conselho Regional de Medicina do Estado de Santa Catarina (CREMESC)', url: 'https://portal.cfm.org.br/busca-medicos' } }, url: `${SITE}/equipe/dra-julia-schmitz/`, image: `${SITE}/s/img/dra-julia.jpg`, knowsAbout: ['Emagrecimento', 'Metabolismo', 'Resistência à insulina', 'Saúde hormonal feminina', 'Perimenopausa e menopausa', 'Medicina esportiva'], worksFor: { '@id': `${SITE}/#clinica` }, sameAs: ['https://www.instagram.com/drajulialongo/', 'https://www.google.com/maps?cid=11689799541746364552'] },
 ];
+
+// nome do site para o Google (só na home)
+const WEBSITE_LD = { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Curae Santé', alternateName: ['Curae Santé Clínica Médica', 'curaesante.com.br'], inLanguage: 'pt-BR', publisher: { '@id': `${SITE}/#clinica` } };
 
 const FONTES = readFileSync(path.join(ROOT, 'site/assets/fonts/fonts.css'), 'utf8').replace(/\s+/g, ' ');
 function layout({ title, description, url, nav, body, cta = true, pre = false, ld = [], ogImage = '/og-image.jpg', ogType = 'website', light = false, crumbs = null, preload = null }) {
@@ -200,6 +203,7 @@ for (const f of readdirSync(pagesDir).filter(f => f.endsWith('.html'))) {
   const meta = JSON.parse(raw.match(/<!--meta([\s\S]*?)-->/)[1]);
   let body = fill(raw.replace(/<!--meta[\s\S]*?-->/, ''));
   const ld = [];
+  if (meta.url === '/') ld.push(WEBSITE_LD);
   if (meta.medicos) ld.push(...MEDICOS_LD);
   if (meta.revisor) ld.push(MEDICOS_LD[meta.revisor === 'julia' ? 1 : 0]);
   if (meta.medico) ld.push({ ...MEDICOS_LD[meta.medico === 'pedro' ? 0 : 1], url: `${SITE}${meta.url}`, image: `${SITE}/s/img/${meta.medico === 'pedro' ? 'dr-pedro' : 'dra-julia'}.jpg`, description: meta.description });
@@ -262,7 +266,7 @@ ${html}
 </div></article>
 ${related(p).length ? `<section class="pad-s cr"><div class="wrap"><span class="kick">Leia também</span><h2 style="font-size:clamp(32px,4vw,48px)">Artigos relacionados</h2><div class="posts">${related(p).map(postCard).join('')}</div></div></section>` : ''}`;
   const ld = [...MEDICOS_LD, { '@type': 'BlogPosting', headline: p.title, description: p.resumo, datePublished: p.data, dateModified: mod, image: p.capa ? `${SITE}${p.capa}` : undefined, author: autorLd, publisher: { '@id': `${SITE}/#clinica` }, mainEntityOfPage: `${SITE}/blog/${p.slug}/`, keywords: (p.tags || []).join(', '), inLanguage: 'pt-BR' }];
-  write(`blog/${p.slug}/index.html`, layout({ title: seoTitle(p.title), description: p.resumo.length > 160 ? p.resumo.slice(0, 157).replace(/\s+\S*$/, '') + '…' : p.resumo, url: `/blog/${p.slug}/`, nav: 'blog', body, ld, ogType: 'article', ogImage: p.capa || '/og-image.jpg', crumbs: [['Início', '/'], ['Blog', '/blog/'], [p.title, `/blog/${p.slug}/`]] }));
+  write(`blog/${p.slug}/index.html`, layout({ title: p.titulo_seo || seoTitle(p.title), description: p.resumo.length > 160 ? p.resumo.slice(0, 157).replace(/\s+\S*$/, '') + '…' : p.resumo, url: `/blog/${p.slug}/`, nav: 'blog', body, ld, ogType: 'article', ogImage: p.capa || '/og-image.jpg', crumbs: [['Início', '/'], ['Blog', '/blog/'], [p.title, `/blog/${p.slug}/`]] }));
   urls.push(`/blog/${p.slug}/`);
 }
 

@@ -1,5 +1,6 @@
 ---
 title: "Obesidade é falta de força de vontade? O que a ciência explica"
+titulo_seo: "Obesidade é falta de força de vontade? O que diz a ciência"
 slug: "obesidade-falta-forca-vontade"
 autor: "Dra. Júlia Longo Rodrigues Schmitz"
 data: "2026-09-11T12:00:00.000Z"

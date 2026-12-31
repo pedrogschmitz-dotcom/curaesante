@@ -1,5 +1,6 @@
 ---
 title: "Isotretinoína oral: indicações, riscos, exames e o que esperar"
+titulo_seo: "Isotretinoína oral: indicações, riscos e exames | Curae"
 slug: "isotretinoina-oral-indicacoes-riscos-exames"
 autor: "Dr. Pedro Schmitz"
 data: "2026-09-03T18:00:00.000Z"
